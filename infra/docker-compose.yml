@@ -1,5 +1,8 @@
 # Sociera — ambiente local de desenvolvimento (PostgreSQL 17 + Keycloak auto-hospedado)
 #
+# Segredos via `.env` (padrões em `.env.example`; valores de dev ficam como fallback `:-`).
+# O CI (`call-ci-infra-sociera.yml`) copia `.env.example` → `.env` antes de subir.
+#
 # Uso:
 #   docker compose up -d    # sobe tudo (healthcheck verde)
 #   docker compose ps       # status + health
@@ -12,7 +15,7 @@ services:
     environment:
       POSTGRES_DB: sociera
       POSTGRES_USER: sociera
-      POSTGRES_PASSWORD: sociera
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sociera}
     ports:
       - "5432:5432"
     volumes:
@@ -30,11 +33,11 @@ services:
     command: start-dev --import-realm
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:-admin}
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
       KC_DB_USERNAME: sociera
-      KC_DB_PASSWORD: sociera
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:-sociera}
       KC_HEALTH_ENABLED: "true"
       KC_HTTP_MANAGEMENT_PORT: "9000"
     ports:

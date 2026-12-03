@@ -1,0 +1,60 @@
+name: Call CI Infra (Sociera)
+
+# Reusable workflow — gate de merge da infra (Docker Compose + Keycloak + Postgres).
+# Chamado pelo `ci-sociera.yml` (dispatcher) quando `infra/**` muda. Valida sintaxe e sobe
+# a stack conferindo o realm importado (smoke test funcional). Não roda em PR diretamente.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: compose + smoke test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Prepara `.env` a partir do `.env.example` (se existir). Assim, quando as senhas
+      # hardcoded forem removidas do compose, o CI continua subindo sem quebrar.
+      - name: Preparar variáveis de ambiente (.env)
+        run: |
+          if [ -f infra/.env.example ]; then
+            cp infra/.env.example infra/.env
+          fi
+
+      # Sintaxe JSON do realm (vírgula sobrando/chave aberta falham aqui, em segundos).
+      - name: Validar JSON do realm (Keycloak)
+        run: jq empty infra/keycloak/realm-export.json
+
+      # Estrutura/indentação do docker-compose.
+      - name: Validar docker-compose
+        run: docker compose -f infra/docker-compose.yml config --quiet
+
+      # Smoke test: sobe a stack e aguarda healthchecks (o Postgres executa o
+      # 01-keycloak-db.sql → CREATE DATABASE keycloak; o Keycloak importa o realm e abre a 9000).
+      - name: Subir infraestrutura (healthchecks)
+        run: docker compose -f infra/docker-compose.yml up -d --wait
+
+      # Teste funcional: confirma que o realm 'sociera' foi realmente importado (não ignorado
+      # por erro de schema), batendo no endpoint público do OpenID Connect.
+      - name: Verificar realm 'sociera' (OIDC)
+        run: |
+          curl -f -s http://localhost:8180/realms/sociera/.well-known/openid-configuration \
+            | jq -e '.issuer == "http://localhost:8180/realms/sociera"'
+
+      # Teardown: sempre limpa containers + volumes (mesmo se algum passo acima falhar).
+      - name: Limpar containers e volumes
+        if: always()
+        run: docker compose -f infra/docker-compose.yml down -v
+
+      # ── FUTURO (evolução — estrutura pronta, scans a adicionar) ──────────────────
+      # Linting (yamllint / sqlfluff no 01-keycloak-db.sql / markdownlint no README.md) e
+      # segurança (gitleaks/trufflehog + trivy config/checkov). ⚠️ Atenção: este Compose é
+      # para ambiente LOCAL — tem senhas dev (sociera/admin) e HTTP (sslRequired: none), então
+      # os scanners de segurança vão acusar achados críticos se não forem configurados para
+      # ignorar o contexto local (baseline/secrets de exemplo).
+      # ─────────────────────────────────────────────────────────────────────────────

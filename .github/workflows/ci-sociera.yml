@@ -43,6 +43,7 @@ jobs:
               - '.github/workflows/call-ci-backend-sociera.yml'
             infra:
               - 'infra/**'
+              - '.github/workflows/call-ci-infra-sociera.yml'
 
   frontend:
     name: Frontend (lint → typecheck → test)
@@ -57,17 +58,10 @@ jobs:
     uses: ./.github/workflows/call-ci-backend-sociera.yml
 
   infra:
-    name: Infra (docker-compose config)
+    name: Infra (compose + smoke test)
     needs: changes
     if: needs.changes.outputs.infra == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Validar docker-compose
-        run: docker compose -f infra/docker-compose.yml config --quiet
+    uses: ./.github/workflows/call-ci-infra-sociera.yml
 
   gate:
     name: ci-fbso
