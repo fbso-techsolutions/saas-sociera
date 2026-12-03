@@ -10,6 +10,7 @@
 |---|---|---|---|---|
 | PENDENCY-0003 | Kestra como componente de plataforma — exige ADR + blueprint na `platform-standards` antes de entrar no MVP | Arquiteto + Tech lead | — | ⬜ aberta |
 | PENDENCY-0005 | Frontend mobile (React Native) — evolução; estrutura reservada em `frontend/mobile/` | PM/PO + Engenharia | — | ⬜ aberta |
+| PENDENCY-0009 | Token OIDC sem claims padrão (`sub`, `preferred_username`, `aud`). **Causa:** realm `sociera` importado sem os client scopes padrão (`basic`→`sub` via `oidc-sub-mapper`; `profile`→`preferred_username`). **Passos:** (1) restaurar scopes `basic`/`profile`/`email`/`roles`/`web-origins`/`acr` + mappers no `realm-export.json` · (2) marcar `defaultDefaultClientScopes` · (3) re-importar (`down -v && up -d`) · (4) verificar `sub`/`preferred_username`/`aud` no token · (5) `WhoAmIResource` → `jwt.getSubject()`. **Impacto:** identificação de usuário (multi-tenancy TASK-0007/0008) | Arquiteto + Tech lead | — | ⬜ aberta |
 
 ## Respondidas
 

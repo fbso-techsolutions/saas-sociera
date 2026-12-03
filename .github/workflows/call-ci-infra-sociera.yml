@@ -46,6 +46,23 @@ jobs:
           curl -f -s http://localhost:8180/realms/sociera/.well-known/openid-configuration \
             | jq -e '.issuer == "http://localhost:8180/realms/sociera"'
 
+      # Teste funcional: token com claims essenciais (sub = identidade; preferred_username;
+      # tenant_id = isolamento). Garante que o realm não perdeu os client scopes padrão (PENDENCY-0009).
+      - name: Verificar claims essenciais no token (sub + preferred_username + tenant_id)
+        run: |
+          TOKEN=$(curl -s -X POST http://localhost:8180/realms/sociera/protocol/openid-connect/token \
+            -d "grant_type=password&client_id=sociera-web&username=dev&password=dev123" | jq -r .access_token)
+          echo "$TOKEN" | python3 -c "
+          import sys, base64, json
+          p = sys.stdin.read().strip().split('.')[1]
+          p += '=' * (-len(p) % 4)
+          d = json.loads(base64.urlsafe_b64decode(p))
+          assert d.get('sub'), 'sub ausente'
+          assert d.get('preferred_username') == 'dev', 'preferred_username ausente'
+          assert d.get('tenant_id'), 'tenant_id ausente'
+          print('claims OK:', d['sub'], d['preferred_username'], d['tenant_id'])
+          "
+
       # Teardown: sempre limpa containers + volumes (mesmo se algum passo acima falhar).
       - name: Limpar containers e volumes
         if: always()
