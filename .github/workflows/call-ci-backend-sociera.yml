@@ -28,8 +28,9 @@ jobs:
         with:
           # Fonte única de JDK: Java 25 + Mandrel (GraalVM p/ Quarkus) — a mesma versão das
           # máquinas do time (.sdkmanrc) e do build nativo (build-native-sociera.yml). Pin exato
-          # 25.0.4.1; se o setup-graalvm não resolver, use '25' (última 25.x).
-          java-version: '25.0.4.1'
+          # via `version`; `java-version` (major do JDK) é usado no nome do asset ("mandrel-java25-…").
+          version: 'mandrel-25.0.4.1-Final'
+          java-version: '25'
           distribution: mandrel
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache: maven

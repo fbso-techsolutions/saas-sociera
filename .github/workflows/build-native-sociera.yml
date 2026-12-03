@@ -36,14 +36,16 @@ jobs:
         uses: actions/checkout@v7
 
       # GraalVM na distribuição Mandrel (a recomendada para Quarkus). A versão precisa casar
-      # com a suportada pela versão do Quarkus do projeto — ajuste `java-version` se o Mandrel
+      # com a suportada pela versão do Quarkus do projeto — ajuste `version` se o Mandrel
       # correspondente ainda não existir. Alternativa sem instalar GraalVM no runner:
       #   ./mvnw -B package -Dnative -DskipTests -Dquarkus.native.container-build=true
       - name: Setup GraalVM (Mandrel)
         uses: graalvm/setup-graalvm@v1
         with:
-          # Pin exato 25.0.4.1 — mesma versão do .sdkmanrc (máquinas) e do call-ci-backend-sociera.yml.
-          java-version: '25.0.4.1'
+          # Pin exato mandrel-25.0.4.1-Final — mesma versão do .sdkmanrc (máquinas) e do call-ci-backend-sociera.yml.
+          # `java-version: '25'` = major do JDK, usado no asset "mandrel-java25-…".
+          version: 'mandrel-25.0.4.1-Final'
+          java-version: '25'
           distribution: mandrel
           # `GITHUB_TOKEN` é o token embutido do Actions (não precisa criar secret) — usado pelo
           # `setup-graalvm` para consultar releases do GraalVM sem cair no rate-limit anônimo da API.
