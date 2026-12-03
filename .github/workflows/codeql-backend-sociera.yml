@@ -31,15 +31,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # JDK 25 (Mandrel) ANTES do `init`: o Quarkus 4.x exige JDK 25 para ler o
+      # `<packaging>quarkus</packaging>`; o JDK embutido do CodeQL (17/21) não carrega a extensão
+      # `quarkus-maven-plugin` → "Unknown packaging: quarkus".
+      - name: Setup Java (Mandrel 25)
+        uses: graalvm/setup-graalvm@v1
+        with:
+          version: 'mandrel-25.0.4.1-Final'
+          java-version: '25'
+          distribution: mandrel
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
           languages: java-kotlin
 
-      # Compila o backend (monorepo: dir `backend/`) para o CodeQL extrair o bytecode. O JDK
-      # injetado pelo `init` rastreia a compilação — não usar `setup-java`/Mandrel aqui
-      # (sobrescreveria o JAVA_HOME do tracing). O runtime usa Mandrel 25 (call-ci-backend-sociera.yml);
-      # o JDK do CodeQL é próprio e serve só para a extração (SAST).
+      # Compila o backend (monorepo: dir `backend/`) para o CodeQL extrair o bytecode. O build
+      # roda com o JDK 25 configurado acima; o tracing do CodeQL intercepta a compilação.
       - name: Build
         working-directory: backend
         run: ./mvnw -B -U clean compile
