@@ -22,8 +22,8 @@ public class WhoAmIResource {
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     public Me me() {
-        Object sub = jwt.getClaim("sub");
+        String sub = jwt.getSubject();
         Object tenant = jwt.getClaim("tenant_id");
-        return new Me(sub != null ? sub.toString() : null, tenant != null ? tenant.toString() : null);
+        return new Me(sub, tenant != null ? tenant.toString() : null);
     }
 }
