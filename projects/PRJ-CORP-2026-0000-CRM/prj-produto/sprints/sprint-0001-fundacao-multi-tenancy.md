@@ -1,6 +1,6 @@
 # 🗓️ Sprint 1 — Fundação e Multi-tenancy · 07/12/2026 – 18/12/2026
 
-> **Status:** `Planejada` · **Sprint Goal:** "Estabelecer a fundação do Sociera (repo, ambientes, CI) com autenticação OIDC e isolamento multi-tenant em duas camadas." · **Board:** [board-sprint-0001.md](board-sprint-0001.md) · **Verdade única do corte:** este documento
+> **Status:** `Em execução` · **Sprint Goal:** "Estabelecer a fundação do Sociera (repo, ambientes, CI) com autenticação OIDC e isolamento multi-tenant em duas camadas." · **Board:** [board-sprint-0001.md](board-sprint-0001.md) · **Verdade única do corte:** este documento
 
 | Campo | Valor |
 |---|---|
@@ -99,6 +99,21 @@ operável. Esta sprint destrava todo o restante do MVP.
 ### 5.2 Definition of Done (DoD)
 
 **Referência:** [DoD do projeto](../../../../docs/tecnico/dod.md) — padrão compartilhado (código, testes, review, CI verde, evidência, multi-tenant).
+
+## 6. Execução (log)
+
+> 📓 **Diário de execução** — registra o **como** (comandos, decisões, desvios) de cada tarefa.
+> O **status** continua no [board](board-sprint-0001.md); aqui fica a **trilha de auditoria**.
+> Regra: **toda tarefa executada ganha uma linha aqui**, no mesmo passo.
+
+| Data | Item | O que foi feito (comandos/ações) | Decisões/desvios |
+|---|---|---|---|
+| 2026-12-01 | [TASK-0001](../../prj-tecnico/tasks/TASK-0001-estrutura-monorepo.md) | backend Quarkus 4 multi-módulo (9 módulos) + frontend React/Vite/TS + Maven Wrapper + `.gitignore`/READMEs | `./mvnw -B compile` e `npm install && npm run typecheck` passam do zero |
+| 2026-12-01 | [TASK-0003](../../prj-tecnico/tasks/TASK-0003-workflow-ci.md) | `.github/workflows/` (CI frontend/backend · SAST CodeQL · build nativo · security dependency-check) | status check/branch protection pendente → PENDENCY-0008 |
+| 2026-12-01 | [TASK-0002](../../prj-tecnico/tasks/TASK-0002-docker-compose.md) | `infra/docker-compose.yml` (PostgreSQL 17 + Keycloak 26.1 + healthcheck) · realm de dev · Flyway (deps + config + V1/V2) | `docker compose up` → healthy · **bancos separados** (Keycloak ≠ app — corrigiu conflito do Flyway no `public`) · Flyway V1/V2 migradas |
+| 2026-12-02 | [TASK-0004](../../prj-tecnico/tasks/TASK-0004-realm-client-keycloak.md) | realm `sociera` + client `sociera-web` (SPA/PKCE) + scope `tenant` (mapper `tenant_id` UUID) | issuer responde · scope `tenant` registrado |
+| 2026-12-02 | [TASK-0005](../../prj-tecnico/tasks/TASK-0005-login-oidc.md) | `quarkus-oidc` (service) + `quarkus-rest-jackson` + `GET /api/me` (sub + tenant_id) + `quarkus.http.auth.permission` (`/api/*`) | 401 sem token · 200 com token · `tenant_id` UUID no token |
+| 2026-12-03 | [TASK-0003](../../prj-tecnico/tasks/TASK-0003-workflow-ci.md) | CI refatorado para **dispatcher** (`ci-sociera.yml` → `changes`/`gate`) + reusáveis (`call-ci-frontend-sociera.yml` · `call-ci-backend-sociera.yml`); demais workflows renomeados `*-sociera` | check required passa de `lint → typecheck → test` para **`ci-fbso`** (gate único, evita skipped em `paths:`) → PENDENCY-0008 |
 
 ## 10. Decisões pendentes deste documento
 

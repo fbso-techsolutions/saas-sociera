@@ -12,9 +12,10 @@
 
 ## 2. Status e estrutura
 
-🚧 **Em planejamento** — repositório esqueleto. Estrutura segue o padrão do `saas-materiae`,
-consumindo a `platform-standards`. Frontend dividido em `frontend/web/` +
-`frontend/mobile/` (mobile = evolução). `workflows/kestra/` reservado (evolução).
+🏗️ **Em construção** — monorepo criado (backend monólito modular Quarkus + frontend SPA React) e
+CI/CD configurados (TASK-0001). Estrutura segue o padrão do `saas-materiae`, consumindo a
+`platform-standards`. Frontend dividido em `frontend/web/` + `frontend/mobile/` (mobile = evolução);
+`frontend/backoffice/` (futuro). `workflows/kestra/` reservado (evolução).
 
 ## 3. Onde cada coisa vive — leia conforme a tarefa
 
@@ -32,11 +33,12 @@ consumindo a `platform-standards`. Frontend dividido em `frontend/web/` +
 
 - **Não** inventar IDs, donos, datas ou escopo — usar `— (a preencher)`.
 - **Não** alterar `platform-standards/` sem decisão explícita (registrar ADR/pendência).
-- O plano original já foi **conformado** em `docs/` (IDs `EPIC-{NNNN}`, stack Java 25 ·
-  PostgreSQL 17+ · Flyway · Keycloak, referências a `platform-standards`).
+- O plano original já foi **conformado** em `docs/` (IDs `EPIC-{NNNN}`, stack — ver §5,
+  referências a `platform-standards`).
   Futuras importações seguem o mesmo processo — nunca importar cru.
 
 ## 5. Stack do código (ao implementar)
 
-Java 25 + Quarkus (Mandrel) · PostgreSQL 17+ (RLS) · Flyway · React + TypeScript (web) ·
-Keycloak auto-hospedado. MVP em Docker Compose; K8s + ArgoCD + Helm = alvo SaaS.
+> **Fonte única (aponta, não copia):** [`docs/tecnico/arquitetura/README.md`](docs/tecnico/arquitetura/README.md) §2
+> — stack, versões e distribuição do JDK. JDK exato pinado em [`.sdkmanrc`](.sdkmanrc). Deploy:
+> Docker Compose (MVP) · K8s + ArgoCD + Helm (alvo SaaS).

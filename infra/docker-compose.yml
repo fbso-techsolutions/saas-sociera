@@ -1,0 +1,56 @@
+# Sociera — ambiente local de desenvolvimento (PostgreSQL 17 + Keycloak auto-hospedado)
+#
+# Uso:
+#   docker compose up -d    # sobe tudo (healthcheck verde)
+#   docker compose ps       # status + health
+#   docker compose down     # para (preserva o volume)
+#   docker compose down -v  # reset total (apaga o volume e recria do zero)
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: sociera-postgres
+    environment:
+      POSTGRES_DB: sociera
+      POSTGRES_USER: sociera
+      POSTGRES_PASSWORD: sociera
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sociera -d sociera"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1
+    container_name: sociera-keycloak
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: sociera
+      KC_DB_PASSWORD: sociera
+      KC_HEALTH_ENABLED: "true"
+      KC_HTTP_MANAGEMENT_PORT: "9000"
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      # Keycloak expõe /health/ready na porta de gestão (9000) com KC_HEALTH_ENABLED=true.
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000"]
+      interval: 30s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+volumes:
+  pgdata:

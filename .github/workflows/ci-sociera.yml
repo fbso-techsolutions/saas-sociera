@@ -1,0 +1,86 @@
+name: CI Sociera
+
+# Dispatcher — única entrada do CI (gate de merge). Detecta onde a mudança ocorreu e chama o
+# workflow reusável da stack correspondente. O job `gate` expõe o check required `ci-fbso`
+# (sempre roda, nunca fica "skipped" — evita o gotcha de `paths:` + required checks no monorepo).
+on:
+  pull_request:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-sociera-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-24.04
+    outputs:
+      frontend: ${{ steps.filter.outputs.frontend }}
+      backend: ${{ steps.filter.outputs.backend }}
+      infra: ${{ steps.filter.outputs.infra }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Histórico completo: o `paths-filter` precisa do base SHA para o diff PR↔base
+          # (shallow clone deixa o base fora do repositório local).
+          fetch-depth: 0
+
+      - name: Filtrar mudanças
+        uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            frontend:
+              - 'frontend/web/**'
+              - '.github/workflows/call-ci-frontend-sociera.yml'
+            backend:
+              - 'backend/**'
+              - '.github/workflows/call-ci-backend-sociera.yml'
+            infra:
+              - 'infra/**'
+
+  frontend:
+    name: Frontend (lint → typecheck → test)
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    uses: ./.github/workflows/call-ci-frontend-sociera.yml
+
+  backend:
+    name: Backend (build + test)
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    uses: ./.github/workflows/call-ci-backend-sociera.yml
+
+  infra:
+    name: Infra (docker-compose config)
+    needs: changes
+    if: needs.changes.outputs.infra == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Validar docker-compose
+        run: docker compose -f infra/docker-compose.yml config --quiet
+
+  gate:
+    name: ci-fbso
+    needs: [changes, frontend, backend, infra]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Agregar resultado
+        run: |
+          results="${{ needs.changes.result }} ${{ needs.frontend.result }} ${{ needs.backend.result }} ${{ needs.infra.result }}"
+          echo "Resultados: $results"
+          if echo "$results" | grep -q "failure"; then
+            echo "❌ CI falhou." >&2
+            exit 1
+          fi
+          echo "✅ CI verde."

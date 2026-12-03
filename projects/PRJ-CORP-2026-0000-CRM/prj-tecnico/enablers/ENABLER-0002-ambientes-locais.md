@@ -32,5 +32,5 @@
 
 ## 4. Critérios de Saída (DoD)
 
-- [ ] `docker compose up` sobe PostgreSQL + Keycloak sem erro, com healthcheck verde.
-- [ ] Backend conecta no PostgreSQL local e autentica no Keycloak local.
+- [x] `docker compose up` sobe PostgreSQL + Keycloak sem erro, com healthcheck verde.
+- [x] Backend conecta no PostgreSQL local e autentica no Keycloak local. *(conecta ✅ Flyway V1/V2 · autentica ✅ OIDC 200/401 — TASK-0005)*

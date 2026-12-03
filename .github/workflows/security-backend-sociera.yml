@@ -1,0 +1,138 @@
+name: Security Backend (Dependências)
+
+# Varredura de vulnerabilidades em dependências Maven (específica para Java) — OWASP
+# Dependency-Check. Não é gate de PR (a consulta ao NVD é lenta e sujeita a rate-limit):
+# roda em push na `main` (auditoria pós-merge) + semanal + manual.
+# Requer secret `NVD_API_KEY` (org-level, herdado do `fbso-techsolutions`; chave gratuita em
+# nvd.nist.gov/developers/request-an-api-key). Fonte única: docs/tecnico/operacao/secrets-variables.md.
+# Sem a chave, a NVD limita requests e o scan é pulado (o job sai verde, sem scan).
+#
+# Dois estágios (otimização de NVD):
+#   Estágio 1 — preparar a base: cache semanal (actions/cache) + `update-only` baixa a NVD
+#              uma vez por semana (com retry), em ~/.dependency-check.
+#   Estágio 2 — scan: `check -DautoUpdate=false` reusa a base já baixada (não re-baixa).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/security-backend-sociera.yml'
+  schedule:
+    # Toda segunda-feira às 05:00 UTC (alinhado ao cache semanal da NVD).
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+# Somente leitura: o workflow audita, não publica nada.
+permissions:
+  contents: read
+
+jobs:
+  dependency-check:
+    name: OWASP Dependency-Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Java (Mandrel)
+        uses: graalvm/setup-graalvm@v1
+        with:
+          # Fonte única de JDK: Java 25 + Mandrel (GraalVM p/ Quarkus) — mesma versão das
+          # máquinas (.sdkmanrc) e do build nativo (build-native-sociera.yml). Pin exato 25.0.4.1.
+          java-version: '25.0.4.1'
+          distribution: mandrel
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: maven
+
+      # ── Estágio 1: preparar a base NVD (cache semanal) ────────────────────────────
+
+      # Chave de cache semanal (ISO week): a base é renovada 1x/semana. `restore-keys`
+      # reusa a da semana anterior quando a chave exata não existe (download só do delta).
+      - name: Compute Dependency-Check cache key (weekly)
+        id: dc-cache-key
+        shell: bash
+        run: |
+          echo "key=${{ runner.os }}-dependency-check-db-v1-$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+          echo "restore_prefix=${{ runner.os }}-dependency-check-db-v1-" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Dependency-Check DB (semanal)
+        uses: actions/cache@v4
+        with:
+          path: ~/.dependency-check
+          key: ${{ steps.dc-cache-key.outputs.key }}
+          restore-keys: |
+            ${{ steps.dc-cache-key.outputs.restore_prefix }}
+
+      - name: Update-only (baixa a NVD uma vez)
+        id: update-only
+        working-directory: backend
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.dependency-check"
+
+          if [ -z "${NVD_API_KEY:-}" ]; then
+            echo "NVD_API_KEY (secret) não configurado; pulando update-only." >&2
+            exit 0
+          fi
+
+          # Retry (NVD é instável): 3 tentativas com backoff.
+          for i in 1 2 3; do
+            echo "dependency-check:update-only attempt=$i"
+            if ./mvnw -B -U org.owasp:dependency-check-maven:update-only \
+              -DnvdApiKey="$NVD_API_KEY" -Dodc.nvdApiKey="$NVD_API_KEY" \
+              -DdataDirectory="$HOME/.dependency-check" -Dodc.dataDirectory="$HOME/.dependency-check"; then
+              break
+            fi
+            sleep $((i * 20))
+          done
+
+          # Sanity-check: garante que a base não ficou vazia após o update.
+          if [ ! -d "$HOME/.dependency-check" ] || [ -z "$(ls -A "$HOME/.dependency-check" 2>/dev/null)" ]; then
+            echo "Dependency-Check DB vazia após update-only" >&2
+            exit 1
+          fi
+
+      # ── Estágio 2: scan usando a base já baixada ───────────────────────────────────
+
+      # `-DautoUpdate=false`: reusa a base de ~/.dependency-check (não re-baixa a NVD aqui).
+      # `failBuildOnCVSS=7`: falha se houver CVE com score >= 7 (high/critical).
+      # Parâmetros em dupla (`-Dodc.*`): nome novo + legado do plugin, por compatibilidade.
+      # Relatório HTML: `backend/target/dependency-check-report.html`.
+      # Para projeto multi-módulo, troque o goal `check` por `aggregate`.
+      - name: Dependency-Check
+        working-directory: backend
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -z "${NVD_API_KEY:-}" ]; then
+            echo "NVD_API_KEY (secret) não configurado; pulando OWASP Dependency-Check." >&2
+            exit 0
+          fi
+
+          if [ ! -d "$HOME/.dependency-check" ] || [ -z "$(ls -A "$HOME/.dependency-check" 2>/dev/null)" ]; then
+            echo "Dependency-Check DB não disponível (update-only não gerou)." >&2
+            exit 1
+          fi
+
+          ./mvnw -B org.owasp:dependency-check-maven:check -DskipTests \
+            -DdataDirectory="$HOME/.dependency-check" -Dodc.dataDirectory="$HOME/.dependency-check" \
+            -DautoUpdate=false -Dodc.autoUpdate=false \
+            -DnvdApiKey="$NVD_API_KEY" -Dodc.nvdApiKey="$NVD_API_KEY" \
+            -DfailBuildOnCVSS=7
+
+      # Relatório sobe mesmo se o scan falhar (é quando mais precisamos dele).
+      - name: Upload OWASP Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owasp-report-backend
+          path: backend/target/dependency-check-report.html
+          if-no-files-found: warn

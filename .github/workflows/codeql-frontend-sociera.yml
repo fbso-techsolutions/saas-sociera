@@ -1,0 +1,46 @@
+name: CodeQL Frontend
+
+# SAST (análise estática de segurança) do frontend web — CodeQL nativo do GitHub (ADR-011).
+# Roda em PR (gate) e em push nas branches protegidas, sem publicar nada. Escopo: `frontend/web/`.
+on:
+  push:
+    branches: [develop, main]
+    paths:
+      - 'frontend/web/**'
+      - '.github/workflows/codeql-frontend-sociera.yml'
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'frontend/web/**'
+      - '.github/workflows/codeql-frontend-sociera.yml'
+
+# Menor privilégio: somente leitura no topo; o job de análise pede só o que precisa.
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (javascript-typescript)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+
+      # Instala as dependências do app web (monorepo: dir `frontend/web/`) para o CodeQL
+      # resolver imports e extrair o TypeScript.
+      - name: Build
+        working-directory: frontend/web
+        run: npm ci
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4

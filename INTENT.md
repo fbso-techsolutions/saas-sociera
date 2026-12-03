@@ -36,8 +36,8 @@ Fase 3 (1ª integração vertical) → Fase 4 (comercialização SaaS). Detalhe 
 
 ## 4. Stack
 
-Fonte única: [AGENTS.md §5](AGENTS.md) — Java 25 + Quarkus · PostgreSQL 17 (RLS) · Flyway ·
-React + TS (web) · Keycloak auto-hospedado.
+Fonte única: [`docs/tecnico/arquitetura/README.md`](docs/tecnico/arquitetura/README.md) §2
+(stack, versões, JDK). JDK pinado em [`.sdkmanrc`](.sdkmanrc).
 
 ## 5. Decisões ainda abertas
 
