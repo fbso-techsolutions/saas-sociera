@@ -10,7 +10,6 @@
 |---|---|---|---|---|
 | PENDENCY-0003 | Kestra como componente de plataforma — exige ADR + blueprint na `platform-standards` antes de entrar no MVP | Arquiteto + Tech lead | — | ⬜ aberta |
 | PENDENCY-0005 | Frontend mobile (React Native) — evolução; estrutura reservada em `frontend/mobile/` | PM/PO + Engenharia | — | ⬜ aberta |
-| PENDENCY-0009 | Token OIDC sem claims padrão (`sub`, `preferred_username`, `aud`). **Causa:** realm `sociera` importado sem os client scopes padrão (`basic`→`sub` via `oidc-sub-mapper`; `profile`→`preferred_username`). **Passos:** (1) restaurar scopes `basic`/`profile`/`email`/`roles`/`web-origins`/`acr` + mappers no `realm-export.json` · (2) marcar `defaultDefaultClientScopes` · (3) re-importar (`down -v && up -d`) · (4) verificar `sub`/`preferred_username`/`aud` no token · (5) `WhoAmIResource` → `jwt.getSubject()`. **Impacto:** identificação de usuário (multi-tenancy TASK-0007/0008) | Arquiteto + Tech lead | — | ⬜ aberta |
 
 ## Respondidas
 
@@ -24,5 +23,6 @@
 | PENDENCY-0006 | Time/squad do CRM | ✅ **definido e alocado** — nomes + % em [equipe.md](equipe.md) | 2026-11-26 |
 | PENDENCY-0007 | URL base + escopos do contrato de leads | ✅ **PRD/HML/DEV** (`api.{,hml.,dev.}fbsosociera.com.br`) + escopos `leads:read`/`leads:write` — [contrato](../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml) | 2026-11-26 |
 | PENDENCY-0008 | Rulesets de branch | ✅ **repo-level** (org-level bloqueado pelo plano **Free** — exige GitHub Team): `develop` branch protection clássica com check `ci-fbso` (strict) · `release/*` ruleset ativo (PR + no force-push) · `main` branch protection (1 approval + code owner review) | 2026-12-03 |
+| PENDENCY-0009 | Token sem `sub`/`preferred_username` | ✅ **client scopes padrão restaurados** (`basic`/`profile`/`email`/`roles`/`web-origins`/`acr` + 24 mappers) no `realm-export.json` e atribuídos ao client `sociera-web`; token volta a emitir `sub`/`preferred_username`/`email`. `WhoAmIResource` → `jwt.getSubject()`. Obs.: `aud` segue ausente (audience resolve exige audience explícita — não crítico) | 2026-12-03 |
 
 > **Ritual:** atualizar a cada decisão; dono deve existir no [equipe.md](equipe.md).
