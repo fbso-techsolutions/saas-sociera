@@ -1,0 +1,4 @@
+# JDK da Sociera — fonte única: Java 25 + Mandrel (distribuição GraalVM para Quarkus).
+# Instale/ative com: `sdk env install` / `sdk env` (ou `sdk install java 25.0.4.1-mandrel`).
+# Mesma versão usada no CI (call-ci-backend-sociera.yml · security-backend-sociera.yml · build-native-sociera.yml).
+java=25.0.4.1-mandrel

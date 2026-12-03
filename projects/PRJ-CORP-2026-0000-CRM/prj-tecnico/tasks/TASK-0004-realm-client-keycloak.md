@@ -20,4 +20,29 @@ Provisionar realm e client do Keycloak de forma versionada (config como código)
 
 ## 3. Critério de saída
 
-- [ ] Realm/client recriados idênticos após `down` + reapply.
+- [x] Realm/client recriados idênticos após `down` + reapply.
+
+## 4. Execução (log)
+
+| Data | Ação/Comando | Resultado esperado | Resultado obtido |
+|---|---|---|---|
+| 2026-12-02 | `python3 -m json.tool realm-export.json` | JSON válido | ✅ |
+| 2026-12-02 | `docker compose down -v && up -d` | realm reimportado | ✅ `healthy` |
+| 2026-12-02 | `curl .../realms/sociera/.well-known/openid-configuration` | issuer responde | ✅ |
+| 2026-12-02 | (admin console) Clients → `sociera-web` | client existe | ✅ |
+
+**Decisões/desvios:** `defaultClientScopes: ["tenant"]` (os scopes padrão `profile`/`email`/etc. não são auto-criados num `realm-export.json` mínimo — irrelevante p/ o MVP).
+
+## 5. Runbook
+
+### 5.1 Validar (reimportar realm + issuer)
+
+```bash
+cd infra
+python3 -m json.tool keycloak/realm-export.json   # valida o JSON
+docker compose down -v && docker compose up -d    # reimporta o realm (só no 1º boot)
+curl -s http://localhost:8180/realms/sociera/.well-known/openid-configuration | jq .issuer
+```
+
+> O realm é importado **somente no primeiro boot** (banco vazio) — após mudar o `realm-export.json`,
+> rode `down -v` + `up` para reaplicar.

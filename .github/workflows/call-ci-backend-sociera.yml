@@ -1,0 +1,73 @@
+name: Call CI Backend (Sociera)
+
+# Reusable workflow — gate de merge do backend (Java 25 + Quarkus): build + test.
+# Chamado pelo `ci-sociera.yml` (dispatcher) quando `backend/**` muda. Não roda em PR
+# diretamente. Compilação nativa: `build-native-sociera.yml` · SAST: `codeql-backend-sociera.yml`
+# · dependências: `security-backend-sociera.yml`.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: build + test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Java (Mandrel)
+        uses: graalvm/setup-graalvm@v1
+        with:
+          # Fonte única de JDK: Java 25 + Mandrel (GraalVM p/ Quarkus) — a mesma versão das
+          # máquinas do time (.sdkmanrc) e do build nativo (build-native-sociera.yml). Pin exato
+          # via `version`; `java-version` (major do JDK) é usado no nome do asset ("mandrel-java25-…").
+          version: 'mandrel-25.0.4.1-Final'
+          java-version: '25'
+          distribution: mandrel
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: maven
+
+      # ── FUTURO (deferido — ADR-011 / padrão da org) ──────────────────────────────
+      # Checkstyle como lint de código Java. Bloqueado por: `coding-standards-java.md` e
+      # `configs/` (checkstyle) ainda não existem na platform-standards. Ativar quando houver
+      # config compartilhado de checkstyle (ou config no pom do produto).
+      #
+      # - name: Verificação Checkstyle
+      #   run: ./mvnw -B -U -DskipTests checkstyle:check
+      # ─────────────────────────────────────────────────────────────────────────────
+
+      # `verify` compila + roda a suíte de testes (unit + integration). O Maven Wrapper (`./mvnw`)
+      # é a fonte única da versão do Maven — nunca `mvn` global no CI. `-U` força refresh de
+      # metadados de snapshot/release.
+      - name: Build + Test
+        run: ./mvnw -B -U verify
+
+      # ── FUTURO (deferido — ADR-011) ──────────────────────────────────────────────
+      # SonarQube como gate de qualidade complementar ao CodeQL. A org decidiu começar com
+      # CodeQL e adiar SonarQube (para quando o time escalar). Requer secret `SONAR_TOKEN`
+      # e conta no SonarCloud (ajustar `-Dsonar.organization` e `-Dsonar.projectKey`).
+      #
+      # - name: Verificação SonarQube
+      #   env:
+      #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      #   run: |
+      #     set -euo pipefail
+      #     if [ -z "${SONAR_TOKEN:-}" ]; then
+      #       echo "SONAR_TOKEN não configurado; pulando SonarQube." >&2
+      #       exit 0
+      #     fi
+      #     # sonar.projectKey não pode conter '/'
+      #     ./mvnw -B -U -DskipTests org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+      #       -Dsonar.projectKey="fbso-techsolutions_saas-sociera_backend" \
+      #       -Dsonar.host.url=https://sonarcloud.io \
+      #       -Dsonar.organization=fbso-techsolutions \
+      #       -Dsonar.login="$SONAR_TOKEN"
+      # ─────────────────────────────────────────────────────────────────────────────

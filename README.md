@@ -9,8 +9,8 @@ comercial e, em evolução, atendimento (tickets/SLA). Primeira validação: ope
 
 ## Status
 
-🚧 **Em planejamento** — repositório esqueleto. Estrutura criada; desenvolvimento ainda não
-iniciado. Fonte de produto: [`docs/`](docs/README.md).
+🏗️ **Em construção** — monorepo criado (backend monólito modular + frontend SPA) e CI/CD
+configurados (TASK-0001). Sprint 1 em andamento. Fonte de produto: [`docs/`](docs/README.md).
 
 ## Onde está o quê
 
@@ -18,15 +18,15 @@ iniciado. Fonte de produto: [`docs/`](docs/README.md).
 |---|---|
 | [docs/](docs) | **Produto** — visão, negócio, domínio, arquitetura, segurança (persistente) |
 | [projects/](projects) | **Projetos** — um folder por entrega (PRD → negócio → produto → técnico) |
-| [backend/](backend) | Backend Quarkus (monólito modular) |
-| [frontend/web/](frontend/web) | Frontend web React SPA |
+| [backend/](backend) | Backend Quarkus 4 (monólito modular — common, iam, parties, pipeline, activities, audit, automation, app) |
+| [frontend/web/](frontend/web) | Frontend web React SPA (vendas + atendimento + gestão) |
 | [frontend/mobile/](frontend/mobile) | Frontend mobile React Native (evolução — reservado) |
 | [workflows/kestra/](workflows/kestra) | Fluxos de orquestração Kestra (evolução — reservado) |
 | [infra/](infra) | docker-compose (MVP) + helm + keycloak |
 
 ## Stack (MVP)
 
-Java 25 + Quarkus (Mandrel) · PostgreSQL 17+ (RLS) · Flyway · React + TypeScript (web) ·
+Java 25.0.4.1 (Mandrel) + Quarkus 4 · PostgreSQL 17+ (RLS) · Flyway · React 19 + TypeScript (web) ·
 Keycloak auto-hospedado — MVP em Docker Compose. K8s + ArgoCD + Helm = alvo SaaS.
 **Fora do MVP** (evolução): Kestra, mensageria dedicada, mobile, IA.
 

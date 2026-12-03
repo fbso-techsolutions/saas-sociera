@@ -11,7 +11,7 @@
                    |
              API REST / HTTPS
                    |
-         Java 25 + Quarkus (monólito modular)
+         Java 25.0.4.1 + Quarkus (monólito modular)
                    |
       +------------+------------+
       |            |            |
@@ -34,7 +34,7 @@
 
 | Camada | Tecnologia | Diretriz |
 |---|---|---|
-| Backend | Java **25** + Quarkus (Mandrel) | Padrão da org (`saas-materiae`) |
+| Backend | Java **25.0.4.1** (Mandrel) + Quarkus **4.x** | Padrão da org (`saas-materiae`) — versão 4.0.1 pinada no `backend/pom.xml` |
 | Persistência | PostgreSQL **17+** (RLS) | UUID e JSONB onde fizer sentido |
 | Migrações | **Flyway** | Padrão da org |
 | Frontend web | React + TypeScript + Vite | `coding-standards-react.md` |
@@ -43,6 +43,11 @@
 | Orquestração | Kestra | Evolução — exige ADR de plataforma |
 | Mensageria | Outbox no monólito; broker só se justificar | Guardrail de eventos |
 | CI/CD | GitHub Actions · Docker Compose (MVP) · K8s + ArgoCD + Helm (alvo SaaS) | Padrão da org |
+
+> **JDK (fonte única):** Java **25.0.4.1** + Mandrel (GraalVM). Pin em [`.sdkmanrc`](../../../.sdkmanrc)
+> e nos workflows de CI; decisão da org: [ADR-013](https://github.com/fbso-techsolutions/platform-standards/blob/main/governance/adrs/adr-013-distribuicao-java-mandrel.md).
+> ⚠️ O `java -version` do Mandrel exibe "Temurin-…" (Mandrel é empacotado sobre o OpenJDK do Temurin) —
+> o comprovante do Mandrel é o `native-image --version` → "Mandrel-25.0.4.1-Final".
 
 ## 3. Responsabilidades por componente
 
@@ -58,7 +63,7 @@ Isolamento em **duas camadas** (meta: incidente zero — [ADR-002](adrs/adr-002-
 
 1. **Aplicação (Quarkus):** filtro automático do Hibernate (`@FilterDef`/`@Filter` no Panache)
    injetando o `tenant_id` extraído do token JWT em toda query.
-2. **Banco (PostgreSQL):** Row-Level Security via `SET LOCAL app.current_tenant = '<uuid>'` na
+2. **Banco (PostgreSQL):** Row-Level Security via `SET LOCAL app.current_tenant_id = '<uuid>'` na
    conexão transacional — se uma query nativa esquecer o filtro, o banco bloqueia.
 
 Acima disso: OAuth 2.0/OIDC, RBAC, verificação de tenant em toda operação, auditoria imutável,

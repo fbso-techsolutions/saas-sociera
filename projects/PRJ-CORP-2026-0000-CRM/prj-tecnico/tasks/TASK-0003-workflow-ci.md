@@ -11,13 +11,26 @@
 
 ## 1. Objetivo
 
-Criar o workflow de CI no PR (build/testes backend + lint/typecheck/test frontend), reusando a platform-standards.
+Criar o workflow de CI no PR (build/testes backend + lint/typecheck/test frontend).
 
 ## 2. O que implementar/entregar
 
-- Workflow `.github/workflows/` com `uses:` da platform-standards.
-- Status check configurado para bloquear merge.
+- `ci-sociera.yml` — **dispatcher, entrada única** do CI (`on: pull_request`, sem `paths:`): o job
+  `changes` (`dorny/paths-filter`) detecta a stack alterada e chama o reusable correspondente; o job
+  `gate` (`if: always()`) agrega e expõe **um único check required** chamado `ci-fbso` (nunca fica
+  "skipped" — evita o gotcha de `paths:` + required checks no monorepo).
+- `call-ci-frontend-sociera.yml` / `call-ci-backend-sociera.yml` — **reusáveis** (`on: workflow_call`)
+  com o gate de cada stack (frontend: lint → typecheck → test · backend: build + test).
+- `codeql-*-sociera.yml` · `build-native-sociera.yml` · `security-backend-sociera.yml` — **advisory**
+  (SAST/build nativo/dependências), fora do gate de merge.
+- Status check `ci-fbso` configurado para bloquear merge (PENDENCY-0008).
+
+> *Desvio do "reusar via `uses:` da platform-standards" (self-contained com `-sociera`), registrado
+> no [log da sprint §6](../../prj-produto/sprints/sprint-0001-fundacao-multi-tenancy.md).*
 
 ## 3. Critério de saída
 
-- [ ] PR aberto dispara CI; código quebrado falha o check.
+- [ ] PR aberto dispara o `ci-sociera.yml`; código quebrado falha o check `ci-fbso`.
+
+> ⏳ **Em andamento:** dispatcher + reusáveis criados (nomes `-sociera`); falta o status check
+> `ci-fbso`/branch protection (PENDENCY-0008) e a primeira execução verde num PR.

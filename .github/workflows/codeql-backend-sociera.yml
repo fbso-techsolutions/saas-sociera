@@ -1,0 +1,48 @@
+name: CodeQL Backend
+
+# SAST (análise estática de segurança) do backend — CodeQL nativo do GitHub (ADR-011).
+# Roda em PR (gate) e em push nas branches protegidas, sem publicar nada. Escopo: `backend/`.
+on:
+  push:
+    branches: [develop, main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/codeql-backend-sociera.yml'
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/codeql-backend-sociera.yml'
+
+# Menor privilégio: somente leitura no topo; o job de análise pede só o que precisa.
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (java-kotlin)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: java-kotlin
+
+      # Compila o backend (monorepo: dir `backend/`) para o CodeQL extrair o bytecode. O JDK
+      # injetado pelo `init` rastreia a compilação — não usar `setup-java`/Mandrel aqui
+      # (sobrescreveria o JAVA_HOME do tracing). O runtime usa Mandrel 25 (call-ci-backend-sociera.yml);
+      # o JDK do CodeQL é próprio e serve só para a extração (SAST).
+      - name: Build
+        working-directory: backend
+        run: ./mvnw -B -U clean compile
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4

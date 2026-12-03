@@ -32,5 +32,5 @@
 
 ## 4. Critérios de Saída (DoD)
 
-- [ ] `mvn -q compile` (backend) e `npm install && npm run typecheck` (frontend) passam do zero.
-- [ ] Estrutura de pastas segue o padrão do `saas-materiae`.
+- [x] `mvn -q compile` (backend) e `npm install && npm run typecheck` (frontend) passam do zero.
+- [x] Estrutura de pastas segue o padrão do `saas-materiae`.

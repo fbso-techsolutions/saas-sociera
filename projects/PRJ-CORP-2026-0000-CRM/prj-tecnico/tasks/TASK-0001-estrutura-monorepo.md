@@ -20,4 +20,27 @@ Criar a estrutura do monorepo e as bases compiláveis de backend (Quarkus) e fro
 
 ## 3. Critério de saída
 
-- [ ] `mvn -q compile` (backend) e `npm install && npm run typecheck` (frontend) passam do zero.
+- [x] `mvn -q compile` (backend) e `npm install && npm run typecheck` (frontend) passam do zero.
+
+## 4. Execução (log)
+
+| Data | Ação/Comando | Resultado esperado | Resultado obtido |
+|---|---|---|---|
+| 2026-12-01 | backend Quarkus 4 multi-módulo (9 módulos) + frontend React/Vite/TS + Maven Wrapper | estrutura compila | ✅ |
+| 2026-12-01 | `./mvnw -B compile` | BUILD SUCCESS | ✅ 9 módulos |
+| 2026-12-01 | `npm install && npm run typecheck` | deps + typecheck OK | ✅ |
+
+**Decisões/desvios:** Quarkus **4.0.1** (plataforma mais recente; a CLI 3.40.1.1 é só o gerenciador) · `@vitejs/plugin-react-swc` (compatível com Vite 8) · módulos vazios precisam de `package-info.java` (senão o `quarkus:generate-code` falha com "target/classes does not exist").
+
+## 5. Runbook
+
+### 5.1 Validar (compilar do zero)
+
+```bash
+cd backend
+./mvnw -B compile          # backend — 9 módulos, BUILD SUCCESS
+
+cd ../frontend/web
+npm ci                     # ou npm install (1ª vez)
+npm run typecheck          # frontend — typecheck OK
+```

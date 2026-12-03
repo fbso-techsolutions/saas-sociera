@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>br.com.fbso.crm</groupId>
+    <artifactId>sociera-backend</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>sociera-automation</artifactId>
+  <name>Sociera — Automation (Fase 2)</name>
+  <description>Regras disparadas por eventos, webhooks e notificações. Fase 2 — ver README.md. Consome a outbox_events.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>br.com.fbso.crm</groupId>
+      <artifactId>sociera-common</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+  </dependencies>
+</project>

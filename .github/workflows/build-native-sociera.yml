@@ -1,0 +1,128 @@
+name: Build Native (Backend)
+
+# Compilação nativa do backend (Quarkus + GraalVM/Mandrel) — escrita do zero para a stack Java.
+# Não é gate de PR: nativo é lento e serve para garantir que o app compila em imagem nativa
+# antes de release (push em release/main), não a cada PR. O gate de PR é o `call-ci-backend-sociera.yml`.
+on:
+  push:
+    branches:
+      - 'release/v*'
+      - main
+    paths:
+      - 'backend/**'
+      - '.github/workflows/build-native-sociera.yml'
+  workflow_dispatch:
+
+# Somente leitura: o workflow compila, não publica nada.
+permissions:
+  contents: read
+
+concurrency:
+  group: build-native-${{ github.ref }}
+  # Não cancela um build em andamento (evita compilar pela metade).
+  cancel-in-progress: false
+
+jobs:
+  native:
+    name: native compile (Mandrel)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # GraalVM na distribuição Mandrel (a recomendada para Quarkus). A versão precisa casar
+      # com a suportada pela versão do Quarkus do projeto — ajuste `version` se o Mandrel
+      # correspondente ainda não existir. Alternativa sem instalar GraalVM no runner:
+      #   ./mvnw -B package -Dnative -DskipTests -Dquarkus.native.container-build=true
+      - name: Setup GraalVM (Mandrel)
+        uses: graalvm/setup-graalvm@v1
+        with:
+          # Pin exato mandrel-25.0.4.1-Final — mesma versão do .sdkmanrc (máquinas) e do call-ci-backend-sociera.yml.
+          # `java-version: '25'` = major do JDK, usado no asset "mandrel-java25-…".
+          version: 'mandrel-25.0.4.1-Final'
+          java-version: '25'
+          distribution: mandrel
+          # `GITHUB_TOKEN` é o token embutido do Actions (não precisa criar secret) — usado pelo
+          # `setup-graalvm` para consultar releases do GraalVM sem cair no rate-limit anônimo da API.
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: maven
+
+      # Empacota a imagem nativa (`-Dnative`, Quarkus 3.x). Sem testes aqui — o `verify` já
+      # rodou no `call-ci-backend-sociera.yml`; o objetivo é validar que o nativo compila. `-U` força refresh
+      # de metadados de snapshot/release.
+      - name: Native build
+        run: ./mvnw -B -U package -Dnative -DskipTests
+
+      # Guarda do artefato (blueprints/ci-cd §1.2): falha se o binário nativo não foi gerado.
+      # O Quarkus nomeia o executável `<artifactId>-<version>-runner` (glob `target/*-runner`).
+      - name: Guarda do artefato nativo
+        shell: bash
+        run: |
+          if compgen -G "target/*-runner" > /dev/null; then
+            echo "OK - binário nativo encontrado:"
+            ls -la target/*-runner
+          else
+            echo "Binário nativo ausente em backend/target" >&2
+            ls -la target/ || true
+            exit 1
+          fi
+
+      # ── FUTURO (deferido — deploy/release) ───────────────────────────────────────
+      # Pipeline de imagem Docker. Ativar quando houver Dockerfile (infra/) e o alvo de
+      # deploy (ArgoCD) estiver definido. ⚠️ ajustar caminhos e versões das actions ao
+      # ativar (as abaixo são referência, não pinadas).
+      #
+      # - name: Hadolint no Dockerfile
+      #   uses: hadolint/hadolint-action@v3.3.0
+      #   with:
+      #     dockerfile: infra/docker/backend/Dockerfile
+      #     verbose: true
+      #
+      # - name: Preparar Docker Buildx
+      #   uses: docker/setup-buildx-action@v3
+      #
+      # - name: Login no registry
+      #   uses: docker/login-action@v3
+      #   with:
+      #     registry: ${{ vars.DOCKER_REGISTRY }}
+      #     username: ${{ github.actor }}
+      #     password: ${{ secrets.GITHUB_TOKEN }}
+      #
+      # - name: Build & Push da imagem
+      #   uses: docker/build-push-action@v6
+      #   with:
+      #     context: backend
+      #     push: true
+      #     tags: ${{ vars.DOCKER_REGISTRY }}/${{ vars.DOCKER_ORG }}/saas-sociera/backend:${{ github.sha }}
+      #
+      # - name: Scan da imagem com Trivy (vuln + config)
+      #   uses: aquasecurity/trivy-action@0.33.1
+      #   with:
+      #     image-ref: ${{ vars.DOCKER_REGISTRY }}/${{ vars.DOCKER_ORG }}/saas-sociera/backend:${{ github.sha }}
+      #     format: sarif
+      #     output: trivy-backend.sarif
+      #     severity: 'UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL'
+      #
+      # - name: Upload do relatório Trivy (SARIF → CodeQL)
+      #   uses: github/codeql-action/upload-sarif@v3
+      #   with:
+      #     sarif_file: trivy-backend.sarif
+      # ─────────────────────────────────────────────────────────────────────────────
+
+      # ── FUTURO — secrets/variables do deploy (criadas na org) ────────────────────
+      # Fonte única e detalhes: docs/tecnico/operacao/secrets-variables.md.
+      # Todas já criadas no nível org `fbso-techsolutions`:
+      #
+      #   1. GH_PAT — back-merge `main → develop` (o `GITHUB_TOKEN` não bypassa branch
+      #      protection; só um PAT de admin respeitando `enforce_admins: false`).
+      #   2. GHCR — login/push da imagem via `GITHUB_TOKEN` + permissão `packages: write`
+      #      no job (sem secret novo; PAT `write:packages` = o próprio `GH_PAT`).
+      #   3. NVD_API_KEY — org-level, usada pelo `security-backend-sociera.yml`.
+      #
+      #   Variables: DOCKER_REGISTRY e DOCKER_ORG (usadas no pipeline Docker acima).
+      # ─────────────────────────────────────────────────────────────────────────────

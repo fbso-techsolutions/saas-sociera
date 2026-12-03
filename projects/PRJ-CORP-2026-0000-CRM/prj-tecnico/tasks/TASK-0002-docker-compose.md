@@ -20,4 +20,41 @@ Subir o ambiente local com PostgreSQL 17+ e Keycloak auto-hospedado.
 
 ## 3. Critério de saída
 
-- [ ] `docker compose up` sobe os dois serviços com healthcheck verde.
+- [x] `docker compose up` sobe os dois serviços com healthcheck verde.
+
+## 4. Execução (log)
+
+| Data | Ação/Comando | Resultado esperado | Resultado obtido |
+|---|---|---|---|
+| 2026-12-01 | `docker compose config` | YAML válido | ✅ |
+| 2026-12-01 | `./mvnw install -DskipTests` | BUILD SUCCESS | ✅ |
+| 2026-12-01 | `docker compose up -d && docker compose ps` | postgres + keycloak `healthy` | ✅ |
+| 2026-12-01 | `./mvnw quarkus:dev -pl app` | Flyway V1/V2 + app em `:8080` | ✅ |
+
+**Decisões/desvios:** **bancos separados** (Keycloak ≠ app) — o Flyway falhou com "non-empty schema public" porque o Keycloak escreveu no mesmo banco; corrigido com `keycloak` em banco próprio · `quarkus-rest` adicionado (o `quarkus.http.port` era ignorado sem HTTP).
+
+## 5. Runbook
+
+### 5.1 Validar (subir ambiente + Flyway)
+
+```bash
+cd infra
+docker compose config                        # valida o YAML
+docker compose up -d                         # sobe postgres + keycloak
+docker compose ps                            # espera os dois `healthy`
+
+cd ../backend
+./mvnw install -DskipTests                   # instala os módulos no ~/.m2
+./mvnw quarkus:dev -pl app                   # sobe o app (Flyway V1/V2)
+
+# conferir os schemas (outro terminal):
+docker exec -it sociera-postgres psql -U sociera -d sociera -c '\dn'
+docker exec -it sociera-postgres psql -U sociera -d sociera -c '\dt common.*'
+```
+
+### 5.2 Parar / resetar
+
+```bash
+docker compose down          # para (preserva o volume)
+docker compose down -v       # reset total (apaga o volume)
+```
