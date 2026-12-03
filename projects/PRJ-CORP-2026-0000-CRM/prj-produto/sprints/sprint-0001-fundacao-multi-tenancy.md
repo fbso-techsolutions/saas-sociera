@@ -116,6 +116,8 @@ operável. Esta sprint destrava todo o restante do MVP.
 | 2026-12-03 | [TASK-0003](../../prj-tecnico/tasks/TASK-0003-workflow-ci.md) | CI refatorado para **dispatcher** (`ci-sociera.yml` → `changes`/`gate`) + reusáveis (`call-ci-frontend-sociera.yml` · `call-ci-backend-sociera.yml`); demais workflows renomeados `*-sociera` | check required passa de `lint → typecheck → test` para **`ci-fbso`** (gate único, evita skipped em `paths:`) → PENDENCY-0008 |
 | 2026-12-03 | [TASK-0003](../../prj-tecnico/tasks/TASK-0003-workflow-ci.md) | Correções p/ verde: Mandrel `version: 'mandrel-25.0.4.1-Final'` + `java-version: '25'` (o `java-version: '25.0.4.1'` 4-partes não resolve) · smoke test `App.test.tsx` · **CI verde** (PR #1) · **gate repo-level `develop` ativo** (`ci-fbso`, strict) · merge `9ba5739` | ruleset org-level pendente → PENDENCY-0008 |
 | 2026-12-03 | [TASK-0003](../../prj-tecnico/tasks/TASK-0003-workflow-ci.md) | CodeQL backend: JDK 25 antes do `init` (fix "Unknown packaging: quarkus") · **PENDENCY-0008 fechada**: repo-level (`develop` BP + `release/*` ruleset ativo + `main` BP) | CodeQL verde (PR #2) · org-level bloqueado pelo plano Free → decisão repo-level |
+| 2026-12-03 | [TASK-0003](../../prj-tecnico/tasks/TASK-0003-workflow-ci.md) | infra → `call-ci-infra-sociera.yml` (workflow_call) + smoke test funcional (jq · compose config · up --wait · OIDC do realm · teardown) + `.env.example` | smoke test verde (PR #3) · infra evolui independente |
+| 2026-12-03 | [TASK-0006](../../prj-tecnico/tasks/TASK-0006-protecao-rotas.md) | `quarkus-smallrye-health` + deny-by-default (`default.policy=deny`) + health permit (`/q/health`) | health 200 · `/api/me` 401 sem token · 200 com token · 401 token inválido |
 
 ## 10. Decisões pendentes deste documento
 
