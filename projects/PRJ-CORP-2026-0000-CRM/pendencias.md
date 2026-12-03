@@ -10,7 +10,6 @@
 |---|---|---|---|---|
 | PENDENCY-0003 | Kestra como componente de plataforma — exige ADR + blueprint na `platform-standards` antes de entrar no MVP | Arquiteto + Tech lead | — | ⬜ aberta |
 | PENDENCY-0005 | Frontend mobile (React Native) — evolução; estrutura reservada em `frontend/mobile/` | PM/PO + Engenharia | — | ⬜ aberta |
-| PENDENCY-0008 | Aplicar os 3 rulesets org-level na `fbso-techsolutions` (`develop` · `release/*` · `main`). **Ordem:** (1) criar times `sociera`+`devops` → (2) rulesets `release/*` e `main` → (3) ruleset `develop` só após o CI (ENABLER-0003) com check `ci-fbso` (gate do `ci-sociera.yml`). **Interim:** gate repo-level `develop` já ativo com `ci-fbso` (branch protection clássica). **Bloqueio:** org no plano **Free** — ruleset org-level exige **GitHub Team** (API 403). **Dependências:** time `sociera` no CODEOWNERS (review de code owner) · `bypass_actors` do back-merge | Arquiteto + Tech lead + Infra | — | ⬜ aberta |
 
 ## Respondidas
 
@@ -23,5 +22,6 @@
 | PENDENCY-0004 | Mensageria dedicada | ✅ **Outbox + scheduler Quarkus + webhook HTTP** (sem broker no MVP); Kafka/RabbitMQ só se volume exigir — [ADR-004](../../docs/tecnico/arquitetura/adrs/adr-004-mensageria-outbox-scheduler.md) | 2026-11-26 |
 | PENDENCY-0006 | Time/squad do CRM | ✅ **definido e alocado** — nomes + % em [equipe.md](equipe.md) | 2026-11-26 |
 | PENDENCY-0007 | URL base + escopos do contrato de leads | ✅ **PRD/HML/DEV** (`api.{,hml.,dev.}fbsosociera.com.br`) + escopos `leads:read`/`leads:write` — [contrato](../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml) | 2026-11-26 |
+| PENDENCY-0008 | Rulesets de branch | ✅ **repo-level** (org-level bloqueado pelo plano **Free** — exige GitHub Team): `develop` branch protection clássica com check `ci-fbso` (strict) · `release/*` ruleset ativo (PR + no force-push) · `main` branch protection (1 approval + code owner review) | 2026-12-03 |
 
 > **Ritual:** atualizar a cada decisão; dono deve existir no [equipe.md](equipe.md).

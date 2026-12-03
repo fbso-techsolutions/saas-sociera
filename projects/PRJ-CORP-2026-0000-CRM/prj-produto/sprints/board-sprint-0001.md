@@ -6,8 +6,8 @@
 |---|---|
 | **Sprint** | 07/12 – 18/12/2026 · 10 dias úteis |
 | **Escopo** | 4 stories + 3 enablers |
-| **WIP `Em execução`** | 2 / limite |
-| **Atualizado** | 02/12/2026 |
+| **WIP `Em execução`** | 1 / limite |
+| **Atualizado** | 03/12/2026 |
 
 ## Itens
 
@@ -15,13 +15,13 @@
 |---|---|---|---|---|---|---|---|
 | 🏁 | [ENABLER-0001 — Repositório e estrutura](../../prj-tecnico/enablers/ENABLER-0001-repositorio-estrutura.md) | `✅ Entregue` | Romeu Augusto | — | [TASK-0001](../../prj-tecnico/tasks/TASK-0001-estrutura-monorepo.md) | — | `mvnw compile` + `npm typecheck` ✅ |
 | 🏁 | [ENABLER-0002 — Ambientes locais](../../prj-tecnico/enablers/ENABLER-0002-ambientes-locais.md) | `✅ Entregue` | Lourival Louro | ENABLER-0001 | [TASK-0002](../../prj-tecnico/tasks/TASK-0002-docker-compose.md) | — | `docker compose ps` ✅ |
-| 👷 | [ENABLER-0003 — CI](../../prj-tecnico/enablers/ENABLER-0003-ci-github-actions.md) | `🔄 Em execução` | Romeu Augusto | ENABLER-0001 | [TASK-0003](../../prj-tecnico/tasks/TASK-0003-workflow-ci.md) | status check/branch protection (PENDENCY-0008) | — |
+| 🏁 | [ENABLER-0003 — CI](../../prj-tecnico/enablers/ENABLER-0003-ci-github-actions.md) | `✅ Entregue` | Romeu Augusto | ENABLER-0001 | [TASK-0003](../../prj-tecnico/tasks/TASK-0003-workflow-ci.md) | — | `ci-fbso` ✅ (PR #1) |
 | 🏁 | [US-0002.0001-0001 — Realm Keycloak](../user-stories/US-FEAT-0002.0001-0001-realm-client-keycloak.md) | `✅ Entregue` | Romeu Augusto | ENABLER-0002 | [TASK-0004](../../prj-tecnico/tasks/TASK-0004-realm-client-keycloak.md) | — | issuer responde ✅ |
 | 👷 | [US-0002.0001-0002 — Auth OIDC](../user-stories/US-FEAT-0002.0001-0002-autenticacao-oidc-backend.md) | `🔄 Em execução` | Thiago Daniel | US-0002.0001-0001 | [TASK-0005](../../prj-tecnico/tasks/TASK-0005-login-oidc.md) · [TASK-0006](../../prj-tecnico/tasks/TASK-0006-protecao-rotas.md) | TASK-0006 | `200/401` ✅ |
 | 💡 | [US-0002.0002-0003 — Tenant context](../user-stories/US-FEAT-0002.0002-0003-tenant-context-filtro.md) | `⬜ A fazer` | Thiago Daniel | US-0002.0001-0002 | [TASK-0007](../../prj-tecnico/tasks/TASK-0007-filter-tenant.md) | após US-0002 | — |
 | 💡 | [US-0002.0004-0004 — RLS + isolamento](../user-stories/US-FEAT-0002.0004-0004-rls-isolamento.md) | `⬜ A fazer` | Thiago Daniel | US-0002.0002-0003 | [TASK-0008](../../prj-tecnico/tasks/TASK-0008-rls.md) · [TASK-0009](../../prj-tecnico/tasks/TASK-0009-teste-isolamento.md) | após US-0003 | — |
 
-**Resumo:** `✅ Entregue` 3 · `🔄 Em execução` 2 · `⬜ A fazer` 2 · bloqueados 0.
+**Resumo:** `✅ Entregue` 4 · `🔄 Em execução` 1 · `⬜ A fazer` 2 · bloqueados 0.
 
 **Compromisso da sprint:** 18 SP (stories) · 8 Job Size (enablers).
 
@@ -31,7 +31,7 @@
 |---|---|---|---|---|---|
 | 🏁 | [TASK-0001 — Estrutura monorepo](../../prj-tecnico/tasks/TASK-0001-estrutura-monorepo.md) | [ENABLER-0001](../../prj-tecnico/enablers/ENABLER-0001-repositorio-estrutura.md) | `✅ Entregue` | 4 | Romeu Augusto |
 | 🏁 | [TASK-0002 — docker-compose](../../prj-tecnico/tasks/TASK-0002-docker-compose.md) | [ENABLER-0002](../../prj-tecnico/enablers/ENABLER-0002-ambientes-locais.md) | `✅ Entregue` | 6 | Lourival Louro |
-| 👷 | [TASK-0003 — Workflow CI](../../prj-tecnico/tasks/TASK-0003-workflow-ci.md) | [ENABLER-0003](../../prj-tecnico/enablers/ENABLER-0003-ci-github-actions.md) | `🔄 Em execução` | 4 | Romeu Augusto |
+| 🏁 | [TASK-0003 — Workflow CI](../../prj-tecnico/tasks/TASK-0003-workflow-ci.md) | [ENABLER-0003](../../prj-tecnico/enablers/ENABLER-0003-ci-github-actions.md) | `✅ Entregue` | 4 | Romeu Augusto |
 | 🏁 | [TASK-0004 — Realm + client](../../prj-tecnico/tasks/TASK-0004-realm-client-keycloak.md) | [US-0002.0001-0001](../user-stories/US-FEAT-0002.0001-0001-realm-client-keycloak.md) | `✅ Entregue` | 6 | Romeu Augusto |
 | 🏁 | [TASK-0005 — Login OIDC](../../prj-tecnico/tasks/TASK-0005-login-oidc.md) | [US-0002.0001-0002](../user-stories/US-FEAT-0002.0001-0002-autenticacao-oidc-backend.md) | `✅ Entregue` | 8 | Thiago Daniel |
 | 💡 | [TASK-0006 — Proteção de rotas](../../prj-tecnico/tasks/TASK-0006-protecao-rotas.md) | [US-0002.0001-0002](../user-stories/US-FEAT-0002.0001-0002-autenticacao-oidc-backend.md) | `⬜ A fazer` | 4 | Thiago Daniel |

@@ -30,5 +30,5 @@
 
 ## 4. Critérios de Saída (DoD)
 
-- [ ] PR aberto dispara CI e falha com código quebrado.
-- [ ] Check verde bloqueia merge (status check configurado).
+- [x] PR aberto dispara CI e falha com código quebrado.
+- [x] Check verde bloqueia merge (status check configurado).

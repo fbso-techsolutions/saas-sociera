@@ -30,7 +30,7 @@ Criar o workflow de CI no PR (build/testes backend + lint/typecheck/test fronten
 
 ## 3. Critério de saída
 
-- [ ] PR aberto dispara o `ci-sociera.yml`; código quebrado falha o check `ci-fbso`.
+- [x] PR aberto dispara o `ci-sociera.yml`; código quebrado falha o check `ci-fbso`.
 
 > ✅ **CI provado verde** (PR #1, merge `9ba5739`) e **gate repo-level ativo** no `develop`
 > (branch protection com check `ci-fbso`, `strict`). Falta o **ruleset org-level** `develop`
