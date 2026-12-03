@@ -32,5 +32,6 @@ Criar o workflow de CI no PR (build/testes backend + lint/typecheck/test fronten
 
 - [ ] PR aberto dispara o `ci-sociera.yml`; código quebrado falha o check `ci-fbso`.
 
-> ⏳ **Em andamento:** dispatcher + reusáveis criados (nomes `-sociera`); falta o status check
-> `ci-fbso`/branch protection (PENDENCY-0008) e a primeira execução verde num PR.
+> ✅ **CI provado verde** (PR #1, merge `9ba5739`) e **gate repo-level ativo** no `develop`
+> (branch protection com check `ci-fbso`, `strict`). Falta o **ruleset org-level** `develop`
+> (PENDENCY-0008 — exige `admin:org` no token).
