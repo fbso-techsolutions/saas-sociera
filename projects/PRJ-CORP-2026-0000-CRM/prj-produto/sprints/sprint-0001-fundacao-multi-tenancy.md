@@ -119,6 +119,8 @@ operável. Esta sprint destrava todo o restante do MVP.
 | 2026-12-03 | [TASK-0003](../../prj-tecnico/tasks/TASK-0003-workflow-ci.md) | infra → `call-ci-infra-sociera.yml` (workflow_call) + smoke test funcional (jq · compose config · up --wait · OIDC do realm · teardown) + `.env.example` | smoke test verde (PR #3) · infra evolui independente |
 | 2026-12-03 | [TASK-0006](../../prj-tecnico/tasks/TASK-0006-protecao-rotas.md) | `quarkus-smallrye-health` + deny-by-default (`default.policy=deny`) + health permit (`/q/health`) | health 200 · `/api/me` 401 sem token · 200 com token · 401 token inválido |
 | 2026-12-03 | [TASK-0007](../../prj-tecnico/tasks/TASK-0007-filter-tenant.md) | `quarkus-hibernate-orm-panache` + `TenantContext` (claim `tenant_id`) + `TenantFilterRequestFilter` + `OutboxEvent` com `@FilterDef`/`@Filter` (`tenantFilter`) | TEST PASSED cross-tenant = 0 · manual `/api/debug/outbox` só tenant do token |
+| 2026-12-03 | [TASK-0008](../../prj-tecnico/tasks/TASK-0008-rls.md) | V3 RLS (ENABLE + FORCE + policy + role `sociera_app` + grants) + `TenantSessionEnabler` (`SET LOCAL`) | RLS fail-closed · superuser `sociera` contorna → papel `sociera_app` |
+| 2026-12-03 | [TASK-0009](../../prj-tecnico/tasks/TASK-0009-teste-isolamento.md) | `TenantRlsTest` (`@QuarkusTest`, cross-tenant + fail-closed) | ✅ TEST PASSED · suíte verde |
 
 ## 10. Decisões pendentes deste documento
 
