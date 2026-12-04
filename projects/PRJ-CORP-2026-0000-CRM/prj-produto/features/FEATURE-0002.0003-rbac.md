@@ -10,7 +10,7 @@
 | **Depende de** | FEATURE-0002.0001 (auth OIDC) |
 | **Entra depois** | — |
 | **User stories** | [US-0005 — RBAC por recurso/ação](../user-stories/US-FEAT-0002.0003-0005-rbac-recursos.md) |
-| **🔒 Travada por** | PENDENCY-0011 (matriz papéis × recursos) |
+| **🔒 Travada por** | — (livre) |
 | **Status** | 📝 Rascunho — Sprint 2 (2026-12-04) |
 
 ## 1. Objetivo de negócio
@@ -35,7 +35,7 @@ dados de outros contextos.
 | BR-0002 | O tenant é sempre derivado do token autenticado — nunca de parâmetro do cliente. |
 | BR-0006 | Autorização é deny-by-default: recurso/ação sem permissão declarada é bloqueado. |
 | BR-0007 | Papéis e permissões vêm exclusivamente das claims do token; valores forjados no corpo/header são ignorados. |
-| — (a numerar) | Matriz papéis × recursos — [PENDENCY-0011](../../pendencias.md). |
+| BR-0008 | A matriz papéis × recursos é a fonte única da autorização — [matriz RBAC](../../../../docs/tecnico/seguranca/rbac-matriz.md). |
 
 ## 4. Fluxo
 
@@ -65,4 +65,4 @@ flowchart LR
 
 ## 8. Decisões pendentes deste documento
 
-1. `[ ]` Matriz de papéis × recursos — [PENDENCY-0011](../../pendencias.md).
+1. ✅ Matriz de papéis × recursos aprovada (2026-12-04) — [matriz RBAC](../../../../docs/tecnico/seguranca/rbac-matriz.md).

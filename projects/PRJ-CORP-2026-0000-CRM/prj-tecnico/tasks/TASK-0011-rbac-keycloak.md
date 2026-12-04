@@ -24,7 +24,7 @@ sem hardcode por usuário.
 ## 3. Critério de saída
 
 - [ ] Token emitido pelo realm contém os papéis/permissões do usuário.
-- [ ] Matriz papéis × recursos versionada e revisada (PENDENCY-0011).
+- [ ] Matriz papéis × recursos versionada e revisada — [matriz RBAC](../../../../docs/tecnico/seguranca/rbac-matriz.md).
 - [ ] Nenhum papel/permissão hardcoded no código.
 
 ## 4. Execução (log)

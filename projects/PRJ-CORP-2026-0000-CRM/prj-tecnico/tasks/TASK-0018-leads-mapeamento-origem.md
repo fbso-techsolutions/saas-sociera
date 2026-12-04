@@ -17,15 +17,16 @@ Mapear os campos do formulário do portal para o schema do lead e persistir a or
 ## 2. O que implementar/entregar
 
 - `LeadMapper` 1:1 (contato, interesse, organização, mensagem).
-- Validação dos valores canônicos de origem (lista versionada).
-- Persistência da origem e do consentimento no lead.
+- Normalização de `source`/`medium`/`campaign` (trim/lowercase) e catálogo de referência
+  (não bloqueia campanha nova) — `BR-0012`.
+- Persistência da origem e do aviso de privacidade no lead — `BR-0014`.
 - Testes de mapeamento e de consentimento inválido (400).
 
 ## 3. Critério de saída
 
 - [ ] Campos mapeados sem perda para o schema do lead.
-- [ ] `source`/`medium`/`campaign` persistidos e validados.
-- [ ] Consentimento inválido retorna 400 e não persiste.
+- [ ] `source`/`medium`/`campaign` persistidos e normalizados; catálogo de referência aplicado a relatórios.
+- [ ] Aviso de privacidade inválido retorna 400 e não persiste.
 
 ## 4. Execução (log)
 

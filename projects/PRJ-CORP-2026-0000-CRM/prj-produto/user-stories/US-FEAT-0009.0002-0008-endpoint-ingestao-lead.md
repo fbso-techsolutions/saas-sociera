@@ -32,7 +32,12 @@
 ### Cenário 3: e-mail já existente no tenant
 - **Dado que** o e-mail já pertence a uma Party do tenant,
 - **Quando** envio um lead com chave nova,
-- **Então** recebo **409 `DUPLICATED`** (dedup) e nenhum cadastro duplicado é criado.
+- **Então** recebo **201** com `status: ASSOCIATED` e `duplicate: true` — o novo Lead é ligado à Party existente e a manifestação não é perdida.
+
+### Cenário 3b: mesma chave com conteúdo diferente
+- **Dado que** reutilizo uma `Idempotency-Key` com conteúdo divergente,
+- **Quando** o endpoint processa,
+- **Então** recebo **409 `IDEMPOTENCY_KEY_REUSED`** e nada é persistido.
 
 ### Cenário 4: evento na Outbox
 - **Dado que** o lead foi persistido,
@@ -44,11 +49,12 @@
 - **B-REQ-06** — receber leads do portal automaticamente — *[EPIC-0009](../epicos/EPIC-0009-ingestao-leads-portal.md)*.
 - **`BR-0002`** / **`BR-0004`** — tenant sempre do token.
 - **`BR-0005`** — RLS fail-closed.
-- Idempotência/dedup — [PENDENCY-0014](../../pendencias.md).
+- **`BR-0015`** — `Idempotency-Key` obrigatória (retenção 7 dias): replay 200; conteúdo divergente 409 `IDEMPOTENCY_KEY_REUSED`; sem chave 400 — [integração §5/§6](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md).
+- **`BR-0016`** — dedup por e-mail normalizado no tenant → 201 `ASSOCIATED` (`duplicate: true`), sem 409.
 
 ## 4. Não funcionais
 
-- `Idempotency-Key` obrigatória; retenção definida pela política operacional.
+- `Idempotency-Key` obrigatória, escopo por tenant, retenção de **7 dias** (job de limpeza).
 - Erros RFC 9457 (`application/problem+json`).
 - Sem PII em logs; consentimento LGPD validado.
 - Teste de isolamento cross-tenant obrigatório (DoD).

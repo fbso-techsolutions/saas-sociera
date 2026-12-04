@@ -81,8 +81,8 @@
 
 ## 9. Decisões pendentes deste documento
 
-1. `[ ]` Schema do lead (campos 1:1 com o formulário do portal) — [PENDENCY-0013](../../pendencias.md).
-2. `[ ]` Idempotência e retry (guardrail de eventos) — [PENDENCY-0014](../../pendencias.md).
+1. ✅ Schema do lead (campos 1:1 com o formulário do portal) e origem (texto livre + catálogo) — aprovados em 2026-12-04 — [contrato](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml).
+2. ✅ Idempotência (chave obrigatória, retenção 7 dias) e dedup por e-mail (`ASSOCIATED`, sem 409) — aprovadas em 2026-12-04 — [integração §5/§6](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md).
 
 ---
 

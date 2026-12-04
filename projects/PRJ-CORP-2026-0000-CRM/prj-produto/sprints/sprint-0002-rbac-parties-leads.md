@@ -43,12 +43,12 @@ sprint transforma a base técnica em **operação comercial real** (dogfooding d
 
 | Item | SP/JS | Tipo | Tasks | Depende de | 🔒 Travada por |
 |---|---|---|---|---|---|
-| [US-FEAT-0002.0003-0005 — RBAC por recurso/ação](../user-stories/US-FEAT-0002.0003-0005-rbac-recursos.md) | 5 | 💬 Story | [TASK-0011](../../prj-tecnico/tasks/TASK-0011-rbac-keycloak.md) · [TASK-0012](../../prj-tecnico/tasks/TASK-0012-rbac-autorizacao.md) | US-0002 ✅ | PENDENCY-0011 |
-| [US-FEAT-0003.0001-0006 — Cadastro de Parties](../user-stories/US-FEAT-0003.0001-0006-cadastro-parties.md) | 8 | 💬 Story | [TASK-0013](../../prj-tecnico/tasks/TASK-0013-parties-modelo-rls.md) · [TASK-0014](../../prj-tecnico/tasks/TASK-0014-parties-crud.md) | US-0004 ✅ · US-0005 | PENDENCY-0012 |
-| [US-FEAT-0009.0001-0007 — Contrato de ingestão](../user-stories/US-FEAT-0009.0001-0007-contrato-ingestao-leads.md) | 3 | 💬 Story | [TASK-0015](../../prj-tecnico/tasks/TASK-0015-contrato-ingestao-leads.md) | US-0002 ✅ | PENDENCY-0013 |
-| [US-FEAT-0009.0002-0008 — Endpoint de ingestão](../user-stories/US-FEAT-0009.0002-0008-endpoint-ingestao-lead.md) | 8 | 💬 Story | [TASK-0016](../../prj-tecnico/tasks/TASK-0016-leads-modelo-dedup.md) · [TASK-0017](../../prj-tecnico/tasks/TASK-0017-leads-endpoint-idempotencia.md) | US-0006 · US-0007 | PENDENCY-0014 |
+| [US-FEAT-0002.0003-0005 — RBAC por recurso/ação](../user-stories/US-FEAT-0002.0003-0005-rbac-recursos.md) | 5 | 💬 Story | [TASK-0011](../../prj-tecnico/tasks/TASK-0011-rbac-keycloak.md) · [TASK-0012](../../prj-tecnico/tasks/TASK-0012-rbac-autorizacao.md) | US-0002 ✅ | — (livre) |
+| [US-FEAT-0003.0001-0006 — Cadastro de Parties](../user-stories/US-FEAT-0003.0001-0006-cadastro-parties.md) | 8 | 💬 Story | [TASK-0013](../../prj-tecnico/tasks/TASK-0013-parties-modelo-rls.md) · [TASK-0014](../../prj-tecnico/tasks/TASK-0014-parties-crud.md) | US-0004 ✅ · US-0005 | — (livre) |
+| [US-FEAT-0009.0001-0007 — Contrato de ingestão](../user-stories/US-FEAT-0009.0001-0007-contrato-ingestao-leads.md) | 3 | 💬 Story | [TASK-0015](../../prj-tecnico/tasks/TASK-0015-contrato-ingestao-leads.md) | US-0002 ✅ | — (livre) |
+| [US-FEAT-0009.0002-0008 — Endpoint de ingestão](../user-stories/US-FEAT-0009.0002-0008-endpoint-ingestao-lead.md) | 8 | 💬 Story | [TASK-0016](../../prj-tecnico/tasks/TASK-0016-leads-modelo-dedup.md) · [TASK-0017](../../prj-tecnico/tasks/TASK-0017-leads-endpoint-idempotencia.md) | US-0006 · US-0007 | — (livre) |
 | **Total comprometido** | **24 SP** | | | | |
-| [US-FEAT-0009.0003-0009 — Mapeamento de origem](../user-stories/US-FEAT-0009.0003-0009-mapeamento-campos-origem.md) | 3 | 💬 Story (stretch) | [TASK-0018](../../prj-tecnico/tasks/TASK-0018-leads-mapeamento-origem.md) | US-0008 | PENDENCY-0013 |
+| [US-FEAT-0009.0003-0009 — Mapeamento de origem](../user-stories/US-FEAT-0009.0003-0009-mapeamento-campos-origem.md) | 3 | 💬 Story (stretch) | [TASK-0018](../../prj-tecnico/tasks/TASK-0018-leads-mapeamento-origem.md) | US-0008 | — (livre) |
 
 ### 2.2 Itens não incluídos
 
@@ -91,17 +91,17 @@ período de fim de ano pode reduzir a capacidade · frontend fora do corte.
 
 | ID | Risco | Impacto | Probabilidade | Mitigação | Responsável |
 |---|---|---|---|---|---|
-| RISK-0002 | Decisões de produto (RBAC/fiscal/lead) atrasam e a sprint não fecha o DoR | Alto | Média | fechar PENDENCY-0011…0014 antes do Planning | PM/PO + Tech Lead |
+| RISK-0002 | Decisões de produto (RBAC/fiscal/lead) atrasam e a sprint não fecha o DoR | Alto | Média | decisões fechadas em 2026-12-04 (PENDENCY-0011…0014); validar PO antes do Planning | PM/PO + Tech Lead |
 | RISK-0003 | Schema do lead divergente do formulário do portal | Alto | Média | revisão conjunta do contrato (TASK-0015) | Thiago + Marcela |
 | RISK-0004 | Recesso de fim de ano reduz a capacidade | Médio | Alta | confirmar período e cortar o stretch se necessário | Tech Lead |
 | RISK-0005 | Frontend fora do corte gera features sem UI | Médio | Alta | criar stories de UI e priorizar na Sprint 3 | PM/PO |
 
 ### 4.2 Dependências e bloqueios
 
-- **PENDENCY-0011** — matriz RBAC papéis × recursos.
-- **PENDENCY-0012** — unicidade de identificadores fiscais por tenant.
-- **PENDENCY-0013** — schema/campos do lead + valores canônicos de origem.
-- **PENDENCY-0014** — idempotência/dedup do lead.
+- ✅ **PENDENCY-0011** — matriz RBAC papéis × recursos aprovada — [matriz](../../../../docs/tecnico/seguranca/rbac-matriz.md).
+- ✅ **PENDENCY-0012** — unicidade de identificadores fiscais por tenant aprovada — [domain.md](../../../../docs/tecnico/domain.md).
+- ✅ **PENDENCY-0013** — schema do lead `1.0.0` + origem (texto livre + catálogo) aprovados — [contrato](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml).
+- ✅ **PENDENCY-0014** — idempotência (retenção 7 dias) e dedup por e-mail (`ASSOCIATED`, sem 409) aprovadas — [integração §5/§6](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md).
 - Nenhum bloqueio externo; registrar `BLOCKER-{NNNN}` no [hub](../../pendencias.md) se surgir.
 
 ## 5. Critérios de sucesso e DoD
@@ -130,7 +130,7 @@ período de fim de ano pode reduzir a capacidade · frontend fora do corte.
 ## 10. Decisões pendentes deste documento
 
 1. `[ ]` **Período da sprint** — confirmar 04/01–15/01/2027 (recesso de fim de ano) — PM/PO + Tech Lead.
-2. `[ ]` **Matriz RBAC** — PENDENCY-0011.
-3. `[ ]` **Unicidade fiscal por tenant** — PENDENCY-0012.
-4. `[ ]` **Schema/campos do lead + origem** — PENDENCY-0013.
-5. `[ ]` **Idempotência/dedup do lead** — PENDENCY-0014.
+2. ✅ **Matriz RBAC** — aprovada em 2026-12-04 — [matriz](../../../../docs/tecnico/seguranca/rbac-matriz.md).
+3. ✅ **Unicidade fiscal por tenant** — aprovada em 2026-12-04 — [domain.md](../../../../docs/tecnico/domain.md).
+4. ✅ **Schema/campos do lead + origem** — aprovados em 2026-12-04 — [contrato](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml).
+5. ✅ **Idempotência/dedup do lead** — aprovadas em 2026-12-04 — [integração §5/§6](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md).

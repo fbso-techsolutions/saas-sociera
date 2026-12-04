@@ -10,7 +10,7 @@
 | **Depende de** | FEATURE-0002.0001 (auth OIDC) |
 | **Entra depois** | FEATURE-0009.0002 (endpoint) |
 | **User stories** | [US-0007 — Contrato de ingestão](../user-stories/US-FEAT-0009.0001-0007-contrato-ingestao-leads.md) |
-| **🔒 Travada por** | PENDENCY-0013 (schema/campos do lead + origem) |
+| **🔒 Travada por** | — (livre) |
 | **Status** | 📝 Rascunho — Sprint 2 (2026-12-04) |
 
 ## 1. Objetivo de negócio
@@ -40,18 +40,18 @@ Release 2 do `portal-fbso` (FEATURE-0006.0003).
 |---|---|
 | BR-0001 | Toda rota de API exige token OIDC válido, exceto healthcheck. |
 | BR-0002 | O tenant é sempre derivado do token autenticado — nunca de parâmetro do cliente. |
-| — (a numerar) | Contrato versionado: mudança breaking exige nova versão (SemVer). |
-| — (a numerar) | Campos do lead e origem canônica — [PENDENCY-0013](../../pendencias.md). |
+| BR-0010 | Contrato versionado: mudança breaking exige nova versão (SemVer). |
+| BR-0011 | Schema do lead `1.0.0`: `contact`/`interest`/`privacy` obrigatórios; `organization`/`message`/`acquisition` opcionais — [contrato](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml). |
+| BR-0012 | `source`/`medium`/`campaign` são texto livre normalizado (trim/lowercase); catálogo de referência não bloqueia campanha nova — [integração §9](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md). |
 
 ## 4. Fluxo
 
 ```mermaid
 flowchart LR
-    A["Proposta 0.3.0"] --> B["Revisão conjunta Sociera × portal"]
-    B --> C{"Schema/campos acordados?"}
+    A["Contrato 1.0.0 (schema congelado)"] --> B["Validação conjunta Sociera × portal"]
+    B --> C{"Integração OK?"}
     C -->|"não"| B
-    C -->|"sim"| D["Publica contrato 1.0.0"]
-    D --> E["portal-fbso integra o envio"]
+    C -->|"sim"| D["portal-fbso integra o envio"]
 ```
 
 ## 5. User stories desta feature
@@ -63,6 +63,7 @@ flowchart LR
 ## 6. Pendências resolvidas → hub
 
 1. ✅ `PENDENCY-0007` — URL base (PRD/HML/DEV) e escopos `leads:read`/`leads:write` definidos → [hub](../../pendencias.md).
+2. ✅ `PENDENCY-0013` — schema do lead congelado em `1.0.0` e origem como texto livre normalizado → [hub](../../pendencias.md).
 
 ## 7. Critérios de aceite da feature (DoD)
 
@@ -70,4 +71,4 @@ flowchart LR
 
 ## 8. Decisões pendentes deste documento
 
-1. `[ ]` Campos exatos do lead e origem canônica — [PENDENCY-0013](../../pendencias.md).
+1. ✅ Schema do lead e origem aprovados (2026-12-04) — [contrato](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml).

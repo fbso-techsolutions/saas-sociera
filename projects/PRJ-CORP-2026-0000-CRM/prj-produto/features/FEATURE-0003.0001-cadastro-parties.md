@@ -10,7 +10,7 @@
 | **Depende de** | FEATURE-0002.0004 (RLS/multi-tenant) |
 | **Entra depois** | FEATURE-0003.0002 (busca) · FEATURE-0003.0003 (JSONB) |
 | **User stories** | [US-0006](../user-stories/US-FEAT-0003.0001-0006-cadastro-parties.md) |
-| **🔒 Travada por** | PENDENCY-0012 (unicidade fiscal por tenant) |
+| **🔒 Travada por** | — (livre) |
 | **Status** | 📝 Rascunho (2026-12-04) |
 
 ## 1. Objetivo de negócio
@@ -40,7 +40,7 @@ sem duplicação de cadastro (Party Model, [domain.md](../../../../docs/tecnico/
 | BR-0002 | O tenant é sempre derivado do token autenticado — nunca de parâmetro do cliente. |
 | BR-0004 | `tenant_id` nunca vem de parâmetro do cliente — sempre do contexto autenticado. |
 | BR-0005 | Sem `app.current_tenant` definido, o banco nega acesso (fail-closed). |
-| — (a numerar) | Identificador fiscal único por tenant — política em [PENDENCY-0012](../../pendencias.md). |
+| BR-0009 | `tax_id` é opcional, normalizado e **único por tenant entre registros ativos**; duplicidade → 409 `PARTY_TAX_ID_DUPLICATED` — [domain.md](../../../../docs/tecnico/domain.md). |
 
 ## 4. Fluxo
 
@@ -72,5 +72,5 @@ flowchart LR
 
 ## 8. Decisões pendentes deste documento
 
-1. `[ ]` Unicidade de identificadores fiscais por tenant (CPF/CNPJ) — [PENDENCY-0012](../../pendencias.md).
+1. ✅ Unicidade de identificadores fiscais por tenant aprovada (2026-12-04) — [domain.md](../../../../docs/tecnico/domain.md).
 2. `[ ]` Campos mínimos obrigatórios por tipo (`INDIVIDUAL` × `ORGANIZATION`) — refinamento com PM/PO.

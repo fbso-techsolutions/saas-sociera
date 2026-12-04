@@ -31,6 +31,11 @@
    relatório de conversão por etapa e histórico. `deal_stage_history` registra o tempo em cada
    fase. Ver [ADR-003](arquitetura/adrs/adr-003-pipeline-stages-relacional.md).
 2. **Atividades** consolidam tarefas e interações (`activities`).
+3. **Unicidade de identificador fiscal** (`tax_id`) — opcional; normalizado (CPF só dígitos; CNPJ
+   em maiúsculas, alfanumérico + 2 dígitos verificadores) e validado. Único **por tenant** via
+   índice parcial `(tenant_id, tax_id)` com `tax_id IS NOT NULL AND deleted_at IS NULL`;
+   duplicidade entre registros ativos → **409** `PARTY_TAX_ID_DUPLICATED`. Exclusão lógica libera
+   o documento para recadastro (histórico preservado). Decisão: PENDENCY-0012 (2026-12-04).
 
 ## Regras estruturais
 
@@ -43,7 +48,6 @@
 6. Mudança de etapa de pipeline gera registro em `deal_stage_history`.
 7. Dados pessoais/fiscais exigem controle de acesso, retenção e proteção (LGPD).
 
-> Antes de implementar, detalhar: integridade por tenant, unicidade de identificadores fiscais,
-> histórico, exclusão lógica/anonimização, índices e separação entre usuários globais da
-> plataforma e usuários de cada tenant. Isolamento em duas camadas: ver
-> [arquitetura](arquitetura/README.md).
+> Antes de implementar, detalhar: integridade por tenant, histórico, exclusão
+> lógica/anonimização, índices e separação entre usuários globais da plataforma e usuários de cada
+> tenant. Isolamento em duas camadas: ver [arquitetura](arquitetura/README.md).

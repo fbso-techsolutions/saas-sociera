@@ -16,8 +16,9 @@ Expor o CRUD de Parties com validação, autorização e isolamento por tenant.
 ## 2. O que implementar/entregar
 
 - `POST /api/parties`, `GET /api/parties`, `GET /api/parties/{id}`, `PUT /api/parties/{id}`.
-- DTOs + validação (tipo, nome, CPF/CNPJ, e-mail).
-- Regras: 404 para Party de outro tenant; 409 para identificador fiscal duplicado no tenant.
+- DTOs + validação (tipo, nome, CPF/CNPJ com dígitos verificadores, e-mail).
+- Regras: 404 para Party de outro tenant; 409 `PARTY_TAX_ID_DUPLICATED` para identificador fiscal
+  duplicado entre registros ativos do tenant (`BR-0009`).
 - Testes de integração: CRUD feliz, cross-tenant e duplicidade.
 
 ## 3. Critério de saída

@@ -98,7 +98,7 @@ primeira validação é a operação comercial da **FBSO Tech Services** (dogfoo
 7. ✅ **Domínio próprio** — **fbsosociera.com.br** ([PENDENCY-0002](pendencias.md)).
 8. `[ ]` **Kestra** (componente novo de plataforma) — [PENDENCY-0003](pendencias.md).
 9. ✅ **Time/squad** do CRM — definido e alocado ([PENDENCY-0006](pendencias.md) · [equipe.md](equipe.md)).
-10. `[ ]` **Matriz RBAC papéis × recursos** — [PENDENCY-0011](pendencias.md) (Sprint 2).
-11. `[ ]` **Unicidade fiscal por tenant** — [PENDENCY-0012](pendencias.md) (Sprint 2).
-12. `[ ]` **Schema/campos do lead + origem** — [PENDENCY-0013](pendencias.md) (Sprint 2).
-13. `[ ]` **Idempotência/dedup de leads** — [PENDENCY-0014](pendencias.md) (Sprint 2).
+10. ✅ **Matriz RBAC papéis × recursos** — [PENDENCY-0011](pendencias.md) · [matriz](../../docs/tecnico/seguranca/rbac-matriz.md) (Sprint 2).
+11. ✅ **Unicidade fiscal por tenant** — [PENDENCY-0012](pendencias.md) · [domain.md](../../docs/tecnico/domain.md) (Sprint 2).
+12. ✅ **Schema/campos do lead + origem** — [PENDENCY-0013](pendencias.md) · [contrato](../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml) (Sprint 2).
+13. ✅ **Idempotência/dedup de leads** — [PENDENCY-0014](pendencias.md) · [integração](../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md) (Sprint 2).

@@ -37,12 +37,13 @@
 ## 3. Regras de negócio relacionadas
 
 - **B-REQ-06** — receber leads do portal automaticamente — *[EPIC-0009](../epicos/EPIC-0009-ingestao-leads-portal.md)*.
-- Contrato §5/§6 — [integração de leads](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md).
-- Valores canônicos de origem — [PENDENCY-0013](../../pendencias.md).
+- **`BR-0013`** — mapeamento 1:1 dos campos do formulário — [contrato](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml).
+- **`BR-0012`** — `source`/`medium`/`campaign` como texto livre normalizado + catálogo de referência — [integração §9](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md).
+- **`BR-0014`** — aviso de privacidade obrigatório; marketing opt-in separado — [integração §5](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md).
 
 ## 4. Não funcionais
 
-- Valores canônicos versionados (sem string livre para `source`/`medium`).
+- Origem normalizada (trim/lowercase); catálogo de referência **não** bloqueia campanha nova.
 - Sem PII em logs.
 - Testes de mapeamento e de consentimento.
 

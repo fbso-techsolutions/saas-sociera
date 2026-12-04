@@ -74,6 +74,9 @@ Acima disso: OAuth 2.0/OIDC, RBAC, verificação de tenant em toda operação, a
 segredos seguros, criptografia em trânsito/repouso, logs sem exposição de dados pessoais, testes
 de tentativa de acesso entre tenants, backup/recuperação.
 
+> **RBAC:** papéis e permissões por recurso/ação vivem na
+> [matriz RBAC](../seguranca/rbac-matriz.md) (fonte única, deny-by-default).
+
 > **Critério de bloqueio:** nenhuma entrega que manipule dados de negócio está pronta sem testes
 > provando que um tenant não acessa dados de outro.
 > Baseline: [platform-standards/security/SECURITY.md](https://github.com/fbso-techsolutions/platform-standards/blob/main/standards/security/SECURITY.md).
