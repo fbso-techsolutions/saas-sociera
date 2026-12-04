@@ -87,7 +87,7 @@ operável. Esta sprint destrava todo o restante do MVP.
 
 ### 4.2 Dependências e bloqueios
 
-— (nenhum bloqueio externo no início; registrar `BLOCKER-{NNNN}` no [hub](../pendencias.md) se surgir).
+— (nenhum bloqueio externo no início; registrar `BLOCKER-{NNNN}` no [hub](../../pendencias.md) se surgir).
 
 ## 5. Critérios de sucesso e DoD
 
