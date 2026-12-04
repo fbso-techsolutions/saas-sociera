@@ -48,6 +48,10 @@ operável. Esta sprint destrava todo o restante do MVP.
 | [US-FEAT-0002.0004-0004 — RLS + isolamento](../user-stories/US-FEAT-0002.0004-0004-rls-isolamento.md) | 5 | 💬 Story | [TASK-0008](../../prj-tecnico/tasks/TASK-0008-rls.md) · [TASK-0009](../../prj-tecnico/tasks/TASK-0009-teste-isolamento.md) | US-0002.0002-0003 | — |
 | **Total** | **18 SP + 8 JS** | | | | |
 
+> **Pós-sprint (2026-12-04):** [TASK-0010](../../prj-tecnico/tasks/TASK-0010-migracao-flyway-papeis.md)
+> — papéis de banco + migração via Flyway CLI ([ADR-007](../../../../docs/tecnico/arquitetura/adrs/adr-007-papeis-banco-migracao.md)),
+> fechando a pendência §8 da FEATURE-0002.0004. Fora do escopo original; registrada como dívida técnica.
+
 ### 2.2 Itens não incluídos
 
 - FEATURE-0009.0001/0002 (contrato + endpoint de ingestão de leads): depende do backend autenticado — Sprint 2.
@@ -121,6 +125,7 @@ operável. Esta sprint destrava todo o restante do MVP.
 | 2026-12-03 | [TASK-0007](../../prj-tecnico/tasks/TASK-0007-filter-tenant.md) | `quarkus-hibernate-orm-panache` + `TenantContext` (claim `tenant_id`) + `TenantFilterRequestFilter` + `OutboxEvent` com `@FilterDef`/`@Filter` (`tenantFilter`) | TEST PASSED cross-tenant = 0 · manual `/api/debug/outbox` só tenant do token |
 | 2026-12-03 | [TASK-0008](../../prj-tecnico/tasks/TASK-0008-rls.md) | V3 RLS (ENABLE + FORCE + policy + role `sociera_app` + grants) + `TenantSessionEnabler` (`SET LOCAL`) | RLS fail-closed · superuser `sociera` contorna → papel `sociera_app` |
 | 2026-12-03 | [TASK-0009](../../prj-tecnico/tasks/TASK-0009-teste-isolamento.md) | `TenantRlsTest` (`@QuarkusTest`, cross-tenant + fail-closed) | ✅ TEST PASSED · suíte verde |
+| 2026-12-04 | [TASK-0010](../../prj-tecnico/tasks/TASK-0010-migracao-flyway-papeis.md) | papéis `sociera_app`/`sociera_migrator` (init), V4 grants + default privileges, Flyway CLI no compose/CI, `migrate-at-start=false` + `validate-at-start=true`, `@TenantAware` + `OutboxWriter`, ADR-007 | runtime sem DDL e RLS efetiva · app valida 4 migrations · PR #10 (`790e6d0`) |
 
 ## 10. Decisões pendentes deste documento
 

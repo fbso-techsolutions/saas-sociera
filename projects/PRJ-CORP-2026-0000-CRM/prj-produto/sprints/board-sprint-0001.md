@@ -19,7 +19,7 @@
 | 🏁 | [US-0002.0001-0001 — Realm Keycloak](../user-stories/US-FEAT-0002.0001-0001-realm-client-keycloak.md) | `✅ Entregue` | Romeu Augusto | [ENABLER-0002](../../prj-tecnico/enablers/ENABLER-0002-ambientes-locais.md) | [TASK-0004](../../prj-tecnico/tasks/TASK-0004-realm-client-keycloak.md) | — | issuer responde ✅ |
 | 🏁 | [US-0002.0001-0002 — Auth OIDC](../user-stories/US-FEAT-0002.0001-0002-autenticacao-oidc-backend.md) | `✅ Entregue` | Thiago Daniel | [US-0002.0001-0001](../user-stories/US-FEAT-0002.0001-0001-realm-client-keycloak.md) | [TASK-0005](../../prj-tecnico/tasks/TASK-0005-login-oidc.md) · [TASK-0006](../../prj-tecnico/tasks/TASK-0006-protecao-rotas.md) | — | `200/401` + health ✅ |
 | 🏁 | [US-0002.0002-0003 — Tenant context](../user-stories/US-FEAT-0002.0002-0003-tenant-context-filtro.md) | `✅ Entregue` | Thiago Daniel | [US-0002.0001-0002](../user-stories/US-FEAT-0002.0001-0002-autenticacao-oidc-backend.md) | [TASK-0007](../../prj-tecnico/tasks/TASK-0007-filter-tenant.md) | — | cross-tenant filtrado ✅ |
-| 🏁 | [US-0002.0004-0004 — RLS + isolamento](../user-stories/US-FEAT-0002.0004-0004-rls-isolamento.md) | `✅ Entregue` | Thiago Daniel | [US-0002.0002-0003](../user-stories/US-FEAT-0002.0002-0003-tenant-context-filtro.md) | [TASK-0008](../../prj-tecnico/tasks/TASK-0008-rls.md) · [TASK-0009](../../prj-tecnico/tasks/TASK-0009-teste-isolamento.md) | — | RLS cross-tenant ✅ |
+| 🏁 | [US-0002.0004-0004 — RLS + isolamento](../user-stories/US-FEAT-0002.0004-0004-rls-isolamento.md) | `✅ Entregue` | Thiago Daniel | [US-0002.0002-0003](../user-stories/US-FEAT-0002.0002-0003-tenant-context-filtro.md) | [TASK-0008](../../prj-tecnico/tasks/TASK-0008-rls.md) · [TASK-0009](../../prj-tecnico/tasks/TASK-0009-teste-isolamento.md) · [TASK-0010](../../prj-tecnico/tasks/TASK-0010-migracao-flyway-papeis.md) | — | RLS cross-tenant ✅ · papéis/migração (ADR-007) ✅ |
 
 **Resumo:** `✅ Entregue` 7 · `🔄 Em execução` 0 · `⬜ A fazer` 0 · bloqueados 0.
 
@@ -38,8 +38,9 @@
 | 🏁 | [TASK-0007 — Filtro tenant](../../prj-tecnico/tasks/TASK-0007-filter-tenant.md) | [US-0002.0002-0003](../user-stories/US-FEAT-0002.0002-0003-tenant-context-filtro.md) | `✅ Entregue` | 8 | Thiago Daniel |
 | 🏁 | [TASK-0008 — RLS](../../prj-tecnico/tasks/TASK-0008-rls.md) | [US-0002.0004-0004](../user-stories/US-FEAT-0002.0004-0004-rls-isolamento.md) | `✅ Entregue` | 6 | Thiago Daniel |
 | 🏁 | [TASK-0009 — Teste isolamento](../../prj-tecnico/tasks/TASK-0009-teste-isolamento.md) | [US-0002.0004-0004](../user-stories/US-FEAT-0002.0004-0004-rls-isolamento.md) | `✅ Entregue` | 4 | Patricia Varra |
+| 🏁 | [TASK-0010 — Migração Flyway + papéis](../../prj-tecnico/tasks/TASK-0010-migracao-flyway-papeis.md) | [FEATURE-0002.0004 §8](../features/FEATURE-0002.0004-segregacao-multi-tenant.md) · [ADR-007](../../../../docs/tecnico/arquitetura/adrs/adr-007-papeis-banco-migracao.md) | `✅ Entregue` (pós-sprint) | 6 | Thiago Daniel |
 
-**Total de esforço:** 50h.
+**Total de esforço:** 50h planejadas + 6h de dívida técnica pós-sprint (TASK-0010) = **56h**.
 
 ## Capacidade
 
