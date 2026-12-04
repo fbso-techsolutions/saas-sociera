@@ -42,7 +42,9 @@ Pré-requisitos: Keycloak + PostgreSQL no ar (`docker compose up -d`).
 
 ```bash
 cd backend
-./mvnw -B -pl app -am test -Dtest=TenantFilterTest   # cross-tenant filtrado
+# `-am` reconstrói o módulo `common` (onde vivem as entidades); o
+# `-Dsurefire.failIfNoSpecifiedTests=false` evita falhar nos módulos sem esse teste.
+./mvnw -B -pl app -am test -Dtest=TenantFilterTest -Dsurefire.failIfNoSpecifiedTests=false
 ```
 
 Manual (opcional): inserir eventos de 2 tenants em `common.outbox_events` e consultar com o token de
