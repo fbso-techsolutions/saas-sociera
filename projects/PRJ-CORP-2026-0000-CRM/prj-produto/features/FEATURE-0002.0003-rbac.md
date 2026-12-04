@@ -9,9 +9,9 @@
 | **Requisitos** | B-REQ-01 |
 | **Depende de** | FEATURE-0002.0001 (auth OIDC) |
 | **Entra depois** | — |
-| **User stories** | — (a criar) |
-| **🔒 Travada por** | — (livre) |
-| **Status** | 📝 Rascunho (2026-11-26) |
+| **User stories** | [US-0005 — RBAC por recurso/ação](../user-stories/US-FEAT-0002.0003-0005-rbac-recursos.md) |
+| **🔒 Travada por** | PENDENCY-0011 (matriz papéis × recursos) |
+| **Status** | 📝 Rascunho — Sprint 2 (2026-12-04) |
 
 ## 1. Objetivo de negócio
 
@@ -27,10 +27,42 @@ dados de outros contextos.
 ### Fora (nesta feature)
 - Administração self-service de tenant → Fase 4.
 
+## 3. Regras de negócio
+
+| ID | Regra |
+|---|---|
+| BR-0001 | Toda rota de API exige token OIDC válido, exceto healthcheck. |
+| BR-0002 | O tenant é sempre derivado do token autenticado — nunca de parâmetro do cliente. |
+| BR-0006 | Autorização é deny-by-default: recurso/ação sem permissão declarada é bloqueado. |
+| BR-0007 | Papéis e permissões vêm exclusivamente das claims do token; valores forjados no corpo/header são ignorados. |
+| — (a numerar) | Matriz papéis × recursos — [PENDENCY-0011](../../pendencias.md). |
+
+## 4. Fluxo
+
+```mermaid
+flowchart LR
+    A["Requisição com token"] --> B{"Token OIDC válido?"}
+    B -->|"não"| C["401"]
+    B -->|"sim"| D["Extrai papéis/permissões do token"]
+    D --> E{"Permissão para o recurso/ação?"}
+    E -->|"não"| F["403 (nada persistido)"]
+    E -->|"sim"| G["Executa a ação"]
+```
+
+## 5. User stories desta feature
+
+| ID | História | Critérios |
+|---|---|---|
+| [US-FEAT-0002.0003-0005](../user-stories/US-FEAT-0002.0003-0005-rbac-recursos.md) | Aplicar RBAC por recurso/ação | 3 AC |
+
+## 6. Pendências resolvidas → hub
+
+— (nenhuma pendência resolvida até o momento).
+
 ## 7. Critérios de aceite da feature (DoD)
 
 - [ ] Usuário sem permissão é bloqueado (403) na ação protegida.
 
 ## 8. Decisões pendentes deste documento
 
-1. `[ ]` Matriz de papéis × recursos — refinamento da Sprint 2 (dono: PM/PO + Tech Lead).
+1. `[ ]` Matriz de papéis × recursos — [PENDENCY-0011](../../pendencias.md).

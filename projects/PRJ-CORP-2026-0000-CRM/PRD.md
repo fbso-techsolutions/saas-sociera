@@ -1,6 +1,6 @@
 # 📝 PRD Ágil — Projeto PRJ-CORP-2026-0000-CRM (Fase 0/1 — MVP)
 
-> Versão: 0.1 (rascunho) | Status: 📝 Em formação
+> Versão: 0.1 (rascunho) | Status: 📝 Em formação — Sprint 2 em rascunho (2026-12-04)
 >
 > Este PRD cobre o **escopo do projeto**. A **visão do produto** vive em
 > [docs/negocio/visao.md](../../docs/negocio/visao.md).
@@ -66,7 +66,7 @@ primeira validação é a operação comercial da **FBSO Tech Services** (dogfoo
 
 | Frente | Repo | Contrato | Status |
 |---|---|---|---|
-| Ingestão de leads do portal → CRM | [portal-fbso](https://github.com/fbso-techsolutions/portal-fbso) (FEATURE-0006.0003) ↔ [saas-sociera](https://github.com/fbso-techsolutions/saas-sociera) | OpenAPI + SDK + webhook (ACL) | 📝 a definir |
+| Ingestão de leads do portal → CRM | [portal-fbso](https://github.com/fbso-techsolutions/portal-fbso) (FEATURE-0006.0003) ↔ [saas-sociera](https://github.com/fbso-techsolutions/saas-sociera) | OpenAPI + SDK + webhook (ACL) | 📝 contrato em proposta 0.3.0 — Sprint 2 |
 
 > Segue o [ADR-002 (projeto transversal)](https://github.com/fbso-techsolutions/platform-standards/blob/main/governance/adrs/adr-002-projeto-transversal.md):
 > o portal é o **lar**; esta frente é a integração controlada pelo contrato de solução.
@@ -94,7 +94,11 @@ primeira validação é a operação comercial da **FBSO Tech Services** (dogfoo
 3. ✅ **Multi-tenancy** (duas camadas) — [ADR-002](../../docs/tecnico/arquitetura/adrs/adr-002-multi-tenant-duas-camadas.md).
 4. ✅ **Etapas de pipeline** (tabela relacional) — [ADR-003](../../docs/tecnico/arquitetura/adrs/adr-003-pipeline-stages-relacional.md).
 5. ✅ **Mensageria MVP** (Outbox + scheduler + webhook, sem broker) — [ADR-004](../../docs/tecnico/arquitetura/adrs/adr-004-mensageria-outbox-scheduler.md).
-6. `[ ]` **Nome de marca** do CRM — [PENDENCY-0001](pendencias.md).
-7. `[ ]` **Domínio próprio** — [PENDENCY-0002](pendencias.md).
+6. ✅ **Nome de marca** do CRM — **Sociera** ([PENDENCY-0001](pendencias.md)).
+7. ✅ **Domínio próprio** — **fbsosociera.com.br** ([PENDENCY-0002](pendencias.md)).
 8. `[ ]` **Kestra** (componente novo de plataforma) — [PENDENCY-0003](pendencias.md).
-9. `[ ]` **Time/squad** do CRM — [PENDENCY-0006](pendencias.md).
+9. ✅ **Time/squad** do CRM — definido e alocado ([PENDENCY-0006](pendencias.md) · [equipe.md](equipe.md)).
+10. `[ ]` **Matriz RBAC papéis × recursos** — [PENDENCY-0011](pendencias.md) (Sprint 2).
+11. `[ ]` **Unicidade fiscal por tenant** — [PENDENCY-0012](pendencias.md) (Sprint 2).
+12. `[ ]` **Schema/campos do lead + origem** — [PENDENCY-0013](pendencias.md) (Sprint 2).
+13. `[ ]` **Idempotência/dedup de leads** — [PENDENCY-0014](pendencias.md) (Sprint 2).

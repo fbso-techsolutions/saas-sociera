@@ -9,9 +9,9 @@
 | **Requisitos** | B-REQ-06 |
 | **Depende de** | FEATURE-0009.0001 (contrato) |
 | **Entra depois** | FEATURE-0009.0003 (mapeamento) |
-| **User stories** | — (a criar — Sprint 2) |
-| **🔒 Travada por** | — (livre) |
-| **Status** | 📝 Rascunho (2026-11-26) |
+| **User stories** | [US-0008 — Endpoint de ingestão](../user-stories/US-FEAT-0009.0002-0008-endpoint-ingestao-lead.md) |
+| **🔒 Travada por** | PENDENCY-0014 (idempotência/dedup) |
+| **Status** | 📝 Rascunho — Sprint 2 (2026-12-04) |
 
 ## 1. Objetivo de negócio
 
@@ -28,10 +28,44 @@ retry (guardrail de eventos).
 - Mapeamento de campos/origem → FEATURE-0009.0003.
 - Enriquecimento por IA → EPIC-0016.
 
+## 3. Regras de negócio
+
+| ID | Regra |
+|---|---|
+| BR-0001 | Toda rota de API exige token OIDC válido, exceto healthcheck. |
+| BR-0002 | O tenant é sempre derivado do token autenticado — nunca de parâmetro do cliente. |
+| BR-0005 | Sem `app.current_tenant` definido, o banco nega acesso (fail-closed). |
+| — (a numerar) | Idempotência por `Idempotency-Key`: replay retorna o resultado original sem duplicar — [PENDENCY-0014](../../pendencias.md). |
+| — (a numerar) | Dedup de contato por e-mail no tenant retorna 409 `DUPLICATED` — [PENDENCY-0014](../../pendencias.md). |
+| — (a numerar) | Evento `lead.created` gravado na Outbox na mesma transação ([ADR-004](../../../../docs/tecnico/arquitetura/adrs/adr-004-mensageria-outbox-scheduler.md)). |
+
+## 4. Fluxo
+
+```mermaid
+flowchart LR
+    A["POST /v1/leads + Idempotency-Key"] --> B{"Chave já usada?"}
+    B -->|"sim, mesmo conteúdo"| C["200 replay"]
+    B -->|"sim, conteúdo divergente"| D["409"]
+    B -->|"não"| E{"E-mail já existe no tenant?"}
+    E -->|"sim"| F["409 DUPLICATED"]
+    E -->|"não"| G["Persiste Party (LEAD) + Outbox"]
+    G --> H["201 + id"]
+```
+
+## 5. User stories desta feature
+
+| ID | História | Critérios |
+|---|---|---|
+| [US-FEAT-0009.0002-0008](../user-stories/US-FEAT-0009.0002-0008-endpoint-ingestao-lead.md) | Receber leads do portal com idempotência | 4 AC |
+
+## 6. Pendências resolvidas → hub
+
+— (nenhuma pendência resolvida até o momento).
+
 ## 7. Critérios de aceite da feature (DoD)
 
 - [ ] Lead enviado é persistido e retorna 201/202 idempotente.
 
 ## 8. Decisões pendentes deste documento
 
-1. `[ ]` Idempotência por chave (lead dedup) — no desenho do contrato.
+1. `[ ]` Idempotência por chave e regra de dedup — [PENDENCY-0014](../../pendencias.md).

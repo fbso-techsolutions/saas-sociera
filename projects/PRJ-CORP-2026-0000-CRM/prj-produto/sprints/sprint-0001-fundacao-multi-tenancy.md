@@ -54,9 +54,9 @@ operável. Esta sprint destrava todo o restante do MVP.
 
 ### 2.2 Itens não incluídos
 
-- FEATURE-0009.0001/0002 (contrato + endpoint de ingestão de leads): depende do backend autenticado — Sprint 2.
-- FEATURE-0003.0001 (cadastro de Parties): primeiro cadastro real — Sprint 2.
-- FEATURE-0002.0003 (RBAC): refinamento de papéis — Sprint 2.
+- FEATURE-0009.0001/0002 (contrato + endpoint de ingestão de leads): depende do backend autenticado — [Sprint 2](sprint-0002-rbac-parties-leads.md).
+- FEATURE-0003.0001 (cadastro de Parties): primeiro cadastro real — [Sprint 2](sprint-0002-rbac-parties-leads.md).
+- FEATURE-0002.0003 (RBAC): refinamento de papéis — [Sprint 2](sprint-0002-rbac-parties-leads.md).
 
 ### 2.3 Premissas e restrições
 
