@@ -125,7 +125,7 @@ período de fim de ano pode reduzir a capacidade · frontend fora do corte.
 
 | Data | Item | O que foi feito (comandos/ações) | Decisões/desvios |
 |---|---|---|---|
-| — | — | — | — (a preencher) |
+| 2026-12-04 | DoR Sprint 2 — destravar pendências | Decididas e registradas as 4 pendências de produto que bloqueavam o DoR (PENDENCY-0011→0014); artefatos atualizados (PRD, pendencias, features, stories, tasks, épicos, sprint, board, checklist, contrato OpenAPI); criado `docs/tecnico/seguranca/rbac-matriz.md`; PR **#13** → `develop` | **PENDENCY-0011:** matriz RBAC `tenant_admin`/`sales`/`viewer` + `svc-portal` (`leads:write`) — [matriz RBAC](../../../../docs/tecnico/seguranca/rbac-matriz.md). **PENDENCY-0012:** `tax_id` opcional, único por tenant entre ativos, 409 `PARTY_TAX_ID_DUPLICATED` — [domain.md](../../../../docs/tecnico/domain.md). **PENDENCY-0013:** contrato `0.3.0`→`1.0.0`; origem texto livre + catálogo — [contrato](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml). **PENDENCY-0014:** idempotência (retenção 7 dias) + dedup por e-mail → 201 `ASSOCIATED` (sem 409) — [integração §5/§6](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md). Desvio: resolvida contradição do 409 `DUPLICATED` (task × contrato) a favor do contrato. Verificação: 917 links locais, 0 quebrados. |
 
 ## 10. Decisões pendentes deste documento
 
