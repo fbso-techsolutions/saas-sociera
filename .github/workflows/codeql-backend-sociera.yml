@@ -49,9 +49,20 @@ jobs:
 
       # Compila o backend (monorepo: dir `backend/`) para o CodeQL extrair o bytecode. O build
       # roda com o JDK 25 configurado acima; o tracing do CodeQL intercepta a compilação.
+      # Retry: download do Maven pelo wrapper é intermitente (mesmo fix do call-ci-backend).
       - name: Build
         working-directory: backend
-        run: ./mvnw -B -U clean compile
+        run: |
+          for attempt in 1 2 3; do
+            echo "▶ ./mvnw compile — tentativa $attempt/3"
+            if ./mvnw -B -U clean compile; then
+              exit 0
+            fi
+            echo "⚠️ tentativa $attempt falhou; nova tentativa em 10s..."
+            sleep 10
+          done
+          echo "❌ falhou após 3 tentativas."
+          exit 1
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4

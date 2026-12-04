@@ -64,8 +64,20 @@ jobs:
       # `verify` compila + roda a suíte de testes (unit + integration). O Maven Wrapper (`./mvnw`)
       # é a fonte única da versão do Maven — nunca `mvn` global no CI. `-U` força refresh de
       # metadados de snapshot/release.
+      # Retry: o download do Maven pelo wrapper é intermitente (wget sem retry eficaz em rede
+      # transitória); re-rodar o `./mvnw` re-tenta o download.
       - name: Build + Test
-        run: ./mvnw -B -U verify
+        run: |
+          for attempt in 1 2 3; do
+            echo "▶ ./mvnw verify — tentativa $attempt/3"
+            if ./mvnw -B -U verify; then
+              exit 0
+            fi
+            echo "⚠️ tentativa $attempt falhou; nova tentativa em 10s..."
+            sleep 10
+          done
+          echo "❌ falhou após 3 tentativas."
+          exit 1
 
       # ── FUTURO (deferido — ADR-011) ──────────────────────────────────────────────
       # SonarQube como gate de qualidade complementar ao CodeQL. A org decidiu começar com
