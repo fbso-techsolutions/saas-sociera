@@ -37,8 +37,9 @@
 ## 3. Regras de negócio relacionadas
 
 - **B-REQ-06** — receber leads do portal automaticamente — *[EPIC-0009](../epicos/EPIC-0009-ingestao-leads-portal.md)*.
-- URL base e escopos — [PENDENCY-0007](../../pendencias.md).
-- Schema/campos do lead — [PENDENCY-0013](../../pendencias.md).
+- **`BR-0011`** — schema `1.0.0` do lead (`contact`/`interest`/`privacy` obrigatórios) — [contrato](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml).
+- **`BR-0012`** — origem como texto livre normalizado + catálogo de referência — [integração §9](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md).
+- URL base e escopos — [contrato](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml) (`PENDENCY-0007`).
 
 ## 4. Não funcionais
 

@@ -38,7 +38,7 @@
 
 - **`BR-0001`** — toda rota de API exige token OIDC válido — *[FEATURE-0002.0001 §3](../features/FEATURE-0002.0001-autenticacao-oidc.md)*.
 - **`BR-0002`** — o tenant é sempre derivado do token — *[FEATURE-0002.0001 §3](../features/FEATURE-0002.0001-autenticacao-oidc.md)*.
-- Matriz de papéis × recursos — [PENDENCY-0011](../../pendencias.md).
+- Matriz de papéis × recursos — [matriz RBAC](../../../../docs/tecnico/seguranca/rbac-matriz.md).
 
 ## 4. Não funcionais
 

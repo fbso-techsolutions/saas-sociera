@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: API de Leads — Sociera
-  version: 0.3.0-proposta
+  version: 1.0.0
   summary: Ingestão e consulta de leads (CRUD) do Sociera.
   description: |
     API do domínio de Leads do Sociera.
@@ -16,6 +16,9 @@ info:
         livremente informado pelo consumidor.
       - Idempotência por `Idempotency-Key`; deduplicação de contatos tratada separadamente.
       - Minimização de dados e registro de evidências de privacidade conforme a base legal.
+      - Origem de aquisição (`source`/`medium`/`campaign`) é texto livre normalizado; o catálogo de
+        referência para relatórios vive em
+        [integracao-ingestao-leads.md](../integracao-ingestao-leads.md).
   contact:
     name: Engenharia — Sociera
   license:
@@ -54,7 +57,7 @@ paths:
         - name: Idempotency-Key
           in: header
           required: true
-          description: Chave única por tentativa lógica de submissão (UUID). Retenção definida pela política operacional.
+          description: Chave única por tentativa lógica de submissão (UUID). Retenção de **7 dias** por tenant; após expirar, a chave é tratada como nova.
           schema:
             type: string
             minLength: 16
@@ -134,7 +137,9 @@ paths:
                     acknowledgedAt: "2026-11-26T10:30:00-03:00"
       responses:
         "201":
-          description: Lead criado e registrado.
+          description: |
+            Lead criado e registrado. Se o e-mail já existir no tenant, retorna `status: ASSOCIATED`
+            e `duplicate: true` — novo Lead ligado à Party existente (a manifestação não é perdida).
           headers:
             Location:
               description: URI do recurso criado.
@@ -160,7 +165,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/LeadIngestionResponse"
         "400":
-          description: Requisição malformada ou cabeçalho obrigatório ausente.
+          description: Requisição malformada ou cabeçalho obrigatório ausente (`IDEMPOTENCY_KEY_REQUIRED`).
           content:
             application/problem+json:
               schema:
@@ -178,7 +183,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "409":
-          description: Conflito de idempotência — mesma chave com conteúdo diferente.
+          description: |
+            Conflito de idempotência — mesma chave com conteúdo diferente (`IDEMPOTENCY_KEY_REUSED`).
+            Deduplicação de e-mail **não** retorna 409; ela associa o novo Lead à Party existente (201).
           content:
             application/problem+json:
               schema:
@@ -489,14 +496,17 @@ components:
         source:
           type: string
           maxLength: 200
+          description: Origem normalizada (trim/lowercase); texto livre, com catálogo de referência para relatórios.
           examples: ["google"]
         medium:
           type: string
           maxLength: 200
+          description: Mídia normalizada (trim/lowercase); texto livre.
           examples: ["cpc"]
         campaign:
           type: string
           maxLength: 200
+          description: Campanha normalizada (trim/lowercase); texto livre.
         campaignId:
           type: string
           maxLength: 200

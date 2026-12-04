@@ -10,7 +10,7 @@
 | **Depende de** | FEATURE-0009.0002 (endpoint) |
 | **Entra depois** | — |
 | **User stories** | [US-0009 — Mapeamento de campos/origem](../user-stories/US-FEAT-0009.0003-0009-mapeamento-campos-origem.md) |
-| **🔒 Travada por** | PENDENCY-0013 (origem canônica) |
+| **🔒 Travada por** | — (livre) |
 | **Status** | 📝 Rascunho — Sprint 2 (stretch — 2026-12-04) |
 
 ## 1. Objetivo de negócio
@@ -32,9 +32,9 @@ Mapear os campos do formulário do portal para o schema do lead, preservando a o
 | ID | Regra |
 |---|---|
 | BR-0002 | O tenant é sempre derivado do token autenticado — nunca de parâmetro do cliente. |
-| — (a numerar) | Campos do formulário mapeados 1:1 para o schema do lead — [PENDENCY-0013](../../pendencias.md). |
-| — (a numerar) | `source`/`medium`/`campaign` persistidos com valores canônicos versionados — [PENDENCY-0013](../../pendencias.md). |
-| — (a numerar) | Consentimento LGPD ausente/inválido → 400 e nada é persistido. |
+| BR-0013 | Campos do formulário mapeados 1:1 para o schema `1.0.0` do lead — [contrato](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml). |
+| BR-0012 | `source`/`medium`/`campaign` são texto livre normalizado (trim/lowercase); o catálogo de referência orienta relatórios e **não bloqueia** campanha nova — [integração §9](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md). |
+| BR-0014 | Aviso de privacidade ausente/inválido (`privacyNoticeVersion`/`acknowledgedAt`) → 400 e nada é persistido; marketing é opt-in separado. |
 
 ## 4. Fluxo
 
@@ -57,7 +57,7 @@ flowchart LR
 
 ## 6. Pendências resolvidas → hub
 
-— (nenhuma pendência resolvida até o momento).
+1. ✅ `PENDENCY-0013` — schema `1.0.0` e origem (texto livre + catálogo) aprovados → [hub](../../pendencias.md).
 
 ## 7. Critérios de aceite da feature (DoD)
 
@@ -65,4 +65,4 @@ flowchart LR
 
 ## 8. Decisões pendentes deste documento
 
-1. `[ ]` Valores canônicos de origem — [PENDENCY-0013](../../pendencias.md).
+1. ✅ Valores canônicos de origem aprovados (2026-12-04) — [integração §9](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md).

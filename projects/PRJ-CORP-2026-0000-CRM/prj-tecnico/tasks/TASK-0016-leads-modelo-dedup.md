@@ -18,8 +18,10 @@ deduplicação definidas no contrato.
 
 - Migration Flyway com `parties.leads` (ou estrutura equivalente): `party_id`, `status`,
   `category`, `source`/`medium`/`campaign`, `consent`, timestamps.
-- Tabela de idempotência (`lead_idempotency`: chave, hash do conteúdo, resposta) por tenant.
-- Unicidade/dedup por `(tenant_id, email)` e índice de consulta.
+- Tabela de idempotência (`lead_idempotency`: chave, hash SHA-256 do corpo canônico, resposta) por
+  tenant, com expiração em **7 dias** e job de limpeza.
+- Dedup por e-mail normalizado (trim/lowercase) via índice `(tenant_id, email)`; o lead duplicado
+  cria novo registro **ligado à Party existente** (`status = ASSOCIATED`), sem 409.
 - RLS nas tabelas novas + grants automáticos (ADR-007).
 - Nota de desenho: role `LEAD` via `PartyRole` quando o EPIC-0004 entrar; no MVP o vínculo fica
   explícito na tabela de leads.
@@ -27,7 +29,7 @@ deduplicação definidas no contrato.
 ## 3. Critério de saída
 
 - [ ] `flyway migrate` aplica o modelo e o runtime acessa as tabelas.
-- [ ] Idempotência e dedup suportados pelo schema.
+- [ ] Idempotência (retenção 7 dias) e dedup por e-mail suportados pelo schema (`BR-0015`/`BR-0016`).
 - [ ] RLS fail-closed e cross-tenant bloqueado.
 
 ## 4. Execução (log)

@@ -84,7 +84,7 @@
 ## 9. Decisões pendentes deste documento
 
 1. ✅ Isolamento em **duas camadas**: Hibernate `@Filter` (aplicação) + RLS `SET LOCAL app.current_tenant` (banco) — [ADR-002](../../../../docs/tecnico/arquitetura/adrs/adr-002-multi-tenant-duas-camadas.md).
-2. `[ ]` Matriz de papéis × recursos (RBAC) — [PENDENCY-0011](../../pendencias.md).
+2. ✅ Matriz de papéis × recursos (RBAC) aprovada (2026-12-04) — [matriz](../../../../docs/tecnico/seguranca/rbac-matriz.md).
 
 ---
 

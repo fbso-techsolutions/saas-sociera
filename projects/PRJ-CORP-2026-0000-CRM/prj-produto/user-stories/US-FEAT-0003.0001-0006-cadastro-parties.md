@@ -38,7 +38,7 @@
 
 - **`BR-0002`** / **`BR-0004`** — tenant sempre do token — *[FEATURE-0002.0001 §3](../features/FEATURE-0002.0001-autenticacao-oidc.md)*.
 - **`BR-0005`** — RLS fail-closed — *[FEATURE-0002.0004 §3](../features/FEATURE-0002.0004-segregacao-multi-tenant.md)*.
-- Unicidade fiscal por tenant — [PENDENCY-0012](../../pendencias.md).
+- Unicidade fiscal por tenant — [domain.md](../../../../docs/tecnico/domain.md) (`BR-0009`).
 
 ## 4. Não funcionais
 

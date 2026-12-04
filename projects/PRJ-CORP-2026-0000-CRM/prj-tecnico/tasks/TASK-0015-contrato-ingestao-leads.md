@@ -7,18 +7,18 @@
 | **Sprint** | [Sprint 2](../../prj-produto/sprints/sprint-0002-rbac-parties-leads.md) |
 | **Dono** | Thiago Daniel · PM/PO Marcela Bianco · Arquiteto Ricardo David |
 | **Esforço** | 6h |
-| **Depende de** | [TASK-0005](TASK-0005-login-oidc.md) · PENDENCY-0013 |
+| **Depende de** | [TASK-0005](TASK-0005-login-oidc.md) |
 
 ## 1. Objetivo
 
-Fechar as decisões de schema/campos e publicar a **versão 1.0.0** do contrato de ingestão de leads,
-destravando o `portal-fbso` (FEATURE-0006.0003).
+Publicar a **versão 1.0.0** do contrato de ingestão de leads (schema já congelado em
+PENDENCY-0013) e validar a integração com o `portal-fbso` (FEATURE-0006.0003).
 
 ## 2. O que implementar/entregar
 
-- Revisar a proposta `0.3.0` → `1.0.0` ([openapi-ingestao-leads.yaml](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml)).
-- Fechar schema do lead (contato, interesse, organização, mensagem, origem, consentimento).
-- Atualizar a doc de integração e exemplos; validar com o portal.
+- Validar o contrato `1.0.0` ([openapi-ingestao-leads.yaml](../../../../docs/tecnico/arquitetura/integracoes/contratos/openapi-ingestao-leads.yaml)) contra o formulário do portal.
+- Confirmar os blocos do schema (contato, interesse, organização, mensagem, origem, privacidade).
+- Atualizar a [doc de integração](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md) e exemplos; validar com o portal.
 - Publicar SDK/webhook (ou artefato equivalente) e registrar a aprovação.
 
 ## 3. Critério de saída

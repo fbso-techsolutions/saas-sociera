@@ -8,7 +8,7 @@
 | **Contrato** | [openapi-ingestao-leads.yaml](contratos/openapi-ingestao-leads.yaml) |
 | **Dono** | Eng (Thiago Daniel) + PM/PO (Marcela Bianco) |
 | **Consumido por** | [portal-fbso FEATURE-0006.0003](https://github.com/fbso-techsolutions/portal-fbso) (envio de leads) |
-| **Status** | 📝 **PROPOSTA (0.3.0)** — modelagem (offerings/contact/category/status), escopo CRUD e segurança decididos (§7); URL base/escopos a confirmar |
+| **Status** | ✅ **APROVADO (1.0.0)** — schema congelado (PENDENCY-0013); URL base/escopos definidos (PENDENCY-0007) |
 
 ## 1. Objetivo e escopo (CRUD — domínio de Leads)
 
@@ -76,8 +76,9 @@ sequenceDiagram
     alt novo lead
         AD->>OUT: persiste Party(LEAD) + evento lead.created
         OUT-->>P: 201 {id, status:NEW}
-    else duplicado
-        OUT-->>P: 409 {id, status:DUPLICATED}
+    else e-mail já existente
+        AD->>OUT: cria Lead ligado à Party existente + evento lead.created
+        OUT-->>P: 201 {id, status:ASSOCIATED, duplicate:true}
     end
 ```
 
@@ -89,10 +90,20 @@ sequenceDiagram
 - **`GET /v1/leads`** (`listLeads`) — listagem com filtros (`status`/`category`/`email`) e paginação.
 - **`GET /v1/leads/{leadId}`** (`getLead`) — detalhe.
 - **Idempotência (distinta da dedup):** mesma chave + mesmo conteúdo → **200** (replay, header
-  `Idempotency-Replayed`) · mesma chave + conteúdo diferente → **409** · primeira vez → **201**.
-- **Dedup:** email por tenant → associa à Party existente (status `ASSOCIATED`); telefone
-  normalizado E.164 (não é chave isolada).
+  `Idempotency-Replayed`) · mesma chave + conteúdo diferente → **409** `IDEMPOTENCY_KEY_REUSED` ·
+  primeira vez → **201** · sem chave → **400** `IDEMPOTENCY_KEY_REQUIRED`. Chave com escopo por
+  tenant e retenção de **7 dias**.
+- **Dedup:** e-mail normalizado (trim/lowercase) por tenant → cria um **novo Lead** ligado à Party
+  existente, **201** com `status: ASSOCIATED` e `duplicate: true` (sem 409). Telefone normalizado
+  E.164 (não é chave isolada).
 - **Multi-tenancy:** `tenant_id` das **claims do token JWT** (Keycloak) — nunca de header/parâmetro.
+- **Schema 1.0.0 (PENDENCY-0013):** `contact`/`interest`/`privacy` obrigatórios;
+  `organization`/`message`/`acquisition` opcionais. `contact` é sempre pessoa (`INDIVIDUAL`);
+  `organization` representa a empresa (`ORGANIZATION`).
+- **Origem:** `source`/`medium`/`campaign` são **texto livre normalizado** (trim + lowercase, máx.
+  200). O catálogo de referência (§9) orienta relatórios, mas **não bloqueia** campanha nova.
+- **LGPD:** `privacy.privacyNoticeVersion` + `privacy.acknowledgedAt` obrigatórios;
+  `privacy.marketing.accepted` é opt-in **separado** (default `false`) e **não** bloqueia a ingestão.
 - **Erros:** RFC 9457 (`application/problem+json`).
 - **Evento de saída:** `lead.created` (versionado).
 
@@ -101,13 +112,16 @@ sequenceDiagram
 | Situação | Resposta |
 |---|---|
 | Reenvio com mesma `Idempotency-Key` (retry) | **200** com o lead original (não duplica) |
-| Nova chave + email já existente no tenant | **409** `DUPLICATED` (dedup) |
+| Mesma chave + conteúdo diferente | **409** `IDEMPOTENCY_KEY_REUSED` |
+| Sem `Idempotency-Key` | **400** `IDEMPOTENCY_KEY_REQUIRED` |
+| Nova chave + e-mail já existente no tenant | **201** `duplicate: true` / `ASSOCIATED` (novo Lead ligado à Party) |
 | Consentimento `false`/sem evidência (version/timestamp) | 400 (LGPD) |
 | Sociera indisponível | portal registra pendência + retry |
 | Falha no processamento | Outbox reentrega (at-least-once, consumidor idempotente) |
 
-**Dedup:** chave primária = `email` por tenant; telefone normalizado em E.164 (não é chave de
-dedup isolada no MVP — evita falso-positivo de leads que compartilham número).
+**Dedup:** chave primária = `email` normalizado por tenant; telefone normalizado em E.164 (não é
+chave de dedup isolada no MVP — evita falso-positivo de leads que compartilham número). A criação da
+Party é serializada por advisory lock transacional para evitar corrida entre submissões simultâneas.
 
 ## 7. Pendências de fechamento
 
@@ -117,12 +131,35 @@ dedup isolada no MVP — evita falso-positivo de leads que compartilham número)
 2. ✅ **Escopo (P7)** — API CRUD: `POST` (ingestão) + `GET` (listar/detalhar).
 3. ✅ **Segurança (P1)** — `oauth2` com `clientCredentials` (escopo `leads:write`) + `authorizationCode` (escopo `leads:read`).
 4. ✅ **URL base + escopos definitivos** — PRD/HML/DEV definidos + escopos `leads:read`/`leads:write` — [PENDENCY-0007](../../../../projects/PRJ-CORP-2026-0000-CRM/pendencias.md).
+5. ✅ **Schema do lead** — contrato `0.3.0` congelado como **1.0.0** (PENDENCY-0013).
+6. ✅ **Origem de aquisição** — texto livre normalizado + catálogo de referência (§9); sem enum fechado (PENDENCY-0013).
+7. ✅ **Idempotência/dedup** — chave obrigatória (retenção 7 dias); dedup por e-mail → novo Lead `ASSOCIATED` (201), sem 409 (PENDENCY-0014).
+
+## 9. Catálogo de referência de origem
+
+> **Não é validação.** A ingestão aceita qualquer valor (texto livre normalizado). O catálogo existe
+> para padronizar relatórios e dashboards; valores fora da lista continuam válidos e são agrupados
+> como "outros" na análise.
+
+| `source` (referência) | Uso típico |
+|---|---|
+| `google` | Busca/pago no Google |
+| `linkedin` | LinkedIn orgânico ou pago |
+| `direct` | Acesso direto / sem referrer |
+| `indicacao` | Indicação de cliente/parceiro |
+| `evento` | Evento, feira ou webinário |
+| `email` | Campanha de e-mail |
+| `outro` | Demais origens |
+
+`medium` segue a convenção UTM (`cpc`, `organic`, `social`, `email`, `referral`, `event`, …) e
+`campaign` é o nome livre da campanha.
 
 ## 8. Rastreabilidade
 
 | Elemento | ADR/Regra | Onde vive |
 |---|---|---|
 | `LeadIngestionPort` (ACL) | ADR-001 · ADR-004 | §3 |
-| Idempotência (`Idempotency-Key` + dedup) | ADR-004 (Outbox/idempotência) | §5, §6 |
+| Idempotência (`Idempotency-Key` + dedup) | ADR-004 (Outbox/idempotência) · PENDENCY-0014 | §5, §6 |
+| Dedup por e-mail → `ASSOCIATED` | PENDENCY-0014 | §5, §6 |
 | Evento `lead.created` (versionado) | guardrail-eventos-outbox | §5 |
 | Consentimento LGPD obrigatório | PENDENCY-0019 (portal) | §5 (campo `consent`) |

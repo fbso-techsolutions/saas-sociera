@@ -10,7 +10,7 @@
 | **Depende de** | FEATURE-0009.0001 (contrato) |
 | **Entra depois** | FEATURE-0009.0003 (mapeamento) |
 | **User stories** | [US-0008 — Endpoint de ingestão](../user-stories/US-FEAT-0009.0002-0008-endpoint-ingestao-lead.md) |
-| **🔒 Travada por** | PENDENCY-0014 (idempotência/dedup) |
+| **🔒 Travada por** | — (livre) |
 | **Status** | 📝 Rascunho — Sprint 2 (2026-12-04) |
 
 ## 1. Objetivo de negócio
@@ -35,9 +35,9 @@ retry (guardrail de eventos).
 | BR-0001 | Toda rota de API exige token OIDC válido, exceto healthcheck. |
 | BR-0002 | O tenant é sempre derivado do token autenticado — nunca de parâmetro do cliente. |
 | BR-0005 | Sem `app.current_tenant` definido, o banco nega acesso (fail-closed). |
-| — (a numerar) | Idempotência por `Idempotency-Key`: replay retorna o resultado original sem duplicar — [PENDENCY-0014](../../pendencias.md). |
-| — (a numerar) | Dedup de contato por e-mail no tenant retorna 409 `DUPLICATED` — [PENDENCY-0014](../../pendencias.md). |
-| — (a numerar) | Evento `lead.created` gravado na Outbox na mesma transação ([ADR-004](../../../../docs/tecnico/arquitetura/adrs/adr-004-mensageria-outbox-scheduler.md)). |
+| BR-0015 | `Idempotency-Key` obrigatória (escopo por tenant, retenção 7 dias): mesma chave+conteúdo → 200 replay; conteúdo divergente → 409 `IDEMPOTENCY_KEY_REUSED`; sem chave → 400 — [integração §5](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md). |
+| BR-0016 | Dedup por e-mail normalizado no tenant → **201** com `status: ASSOCIATED` e `duplicate: true` (novo Lead ligado à Party existente; sem 409). |
+| BR-0017 | Evento `lead.created` gravado na Outbox na mesma transação ([ADR-004](../../../../docs/tecnico/arquitetura/adrs/adr-004-mensageria-outbox-scheduler.md)). |
 
 ## 4. Fluxo
 
@@ -45,11 +45,12 @@ retry (guardrail de eventos).
 flowchart LR
     A["POST /v1/leads + Idempotency-Key"] --> B{"Chave já usada?"}
     B -->|"sim, mesmo conteúdo"| C["200 replay"]
-    B -->|"sim, conteúdo divergente"| D["409"]
+    B -->|"sim, conteúdo divergente"| D["409 IDEMPOTENCY_KEY_REUSED"]
     B -->|"não"| E{"E-mail já existe no tenant?"}
-    E -->|"sim"| F["409 DUPLICATED"]
-    E -->|"não"| G["Persiste Party (LEAD) + Outbox"]
-    G --> H["201 + id"]
+    E -->|"sim"| F["Cria Lead (ASSOCIATED) + Outbox"]
+    E -->|"não"| G["Cria Party + Lead (NEW) + Outbox"]
+    F --> H["201 + duplicate=true"]
+    G --> I["201 + duplicate=false"]
 ```
 
 ## 5. User stories desta feature
@@ -60,12 +61,12 @@ flowchart LR
 
 ## 6. Pendências resolvidas → hub
 
-— (nenhuma pendência resolvida até o momento).
+1. ✅ `PENDENCY-0014` — idempotência (retenção 7 dias) e dedup por e-mail (`ASSOCIATED`, sem 409) → [hub](../../pendencias.md).
 
 ## 7. Critérios de aceite da feature (DoD)
 
-- [ ] Lead enviado é persistido e retorna 201/202 idempotente.
+- [ ] Lead enviado é persistido e retorna **201** (novo/associado) ou **200** (replay idempotente).
 
 ## 8. Decisões pendentes deste documento
 
-1. `[ ]` Idempotência por chave e regra de dedup — [PENDENCY-0014](../../pendencias.md).
+1. ✅ Idempotência e dedup aprovadas (2026-12-04) — [integração §5/§6](../../../../docs/tecnico/arquitetura/integracoes/integracao-ingestao-leads.md).

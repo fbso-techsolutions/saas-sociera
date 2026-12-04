@@ -20,7 +20,8 @@ isolamento por tenant.
   `id`, `tenant_id`, `party_type` (`INDIVIDUAL`/`ORGANIZATION`), `name`, `tax_id`, `email`,
   `phone`, timestamps e `deleted_at` (exclusão lógica, se aprovada).
 - `ENABLE`/`FORCE ROW LEVEL SECURITY` + policy por `app.current_tenant`.
-- Índices: `(tenant_id, tax_id)` único parcial e `(tenant_id, email)`.
+- Índices: `(tenant_id, tax_id)` único parcial (`tax_id IS NOT NULL AND deleted_at IS NULL`) e
+  `(tenant_id, email)` — `BR-0009` ([domain.md](../../../../docs/tecnico/domain.md)).
 - Grants do runtime via default privileges (V4) — validar que a tabela nova nasce acessível.
 
 ## 3. Critério de saída

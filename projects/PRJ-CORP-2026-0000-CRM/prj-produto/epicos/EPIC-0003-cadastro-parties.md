@@ -80,7 +80,7 @@
 
 ## 9. Decisões pendentes deste documento
 
-1. `[ ]` Unicidade de identificadores fiscais por tenant (política) — [PENDENCY-0012](../../pendencias.md).
+1. ✅ Unicidade de identificadores fiscais por tenant aprovada (2026-12-04) — [domain.md](../../../../docs/tecnico/domain.md).
 2. `[ ]` Campos mínimos obrigatórios por tipo (`INDIVIDUAL` × `ORGANIZATION`) — refinamento com PM/PO.
 
 ---
