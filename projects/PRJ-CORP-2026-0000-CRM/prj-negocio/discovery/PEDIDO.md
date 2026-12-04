@@ -33,4 +33,4 @@ evolução, atendimento (tickets/SLA). Primeiro cliente: a própria **FBSO Tech 
 
 - Gatilho imediato: `portal-fbso` [FEATURE-0006.0003 — Integração CRM](https://github.com/fbso-techsolutions/portal-fbso) (leads do portal → CRM).
 
-> Detalhes completos no [INTENT.md](../../../INTENT.md) e na [visão](../../../docs/negocio/visao.md).
+> Detalhes completos no [INTENT.md](../../../../INTENT.md) e na [visão](../../../../docs/negocio/visao.md).

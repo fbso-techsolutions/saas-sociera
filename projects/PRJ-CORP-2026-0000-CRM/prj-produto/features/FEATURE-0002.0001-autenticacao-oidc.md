@@ -36,12 +36,27 @@ identidade que é a base do contexto de tenant e do controle de acesso.
 | BR-0001 | Toda rota de API exige token OIDC válido, exceto healthcheck. |
 | BR-0002 | O tenant é sempre derivado do token autenticado — nunca de parâmetro do cliente. |
 
+## 4. Fluxo
+
+```mermaid
+flowchart LR
+    A["Usuário acessa o CRM"] --> B["Keycloak (OIDC/PKCE)"]
+    B --> C{"Credenciais válidas?"}
+    C -->|"não"| D["401"]
+    C -->|"sim"| E["Token JWT com tenant_id"]
+    E --> F["API valida token e libera a rota"]
+```
+
 ## 5. User stories desta feature
 
 | ID | História | Critérios |
 |---|---|---|
 | [US-FEAT-0002.0001-0001](../user-stories/US-FEAT-0002.0001-0001-realm-client-keycloak.md) | Configurar realm e client Keycloak | 2 AC |
 | [US-FEAT-0002.0001-0002](../user-stories/US-FEAT-0002.0001-0002-autenticacao-oidc-backend.md) | Autenticar via OIDC no backend | 3 AC |
+
+## 6. Pendências resolvidas → hub
+
+1. ✅ `PENDENCY-0009` — client scopes restaurados; token emite `sub`/`preferred_username`/`email` → [hub](../../pendencias.md).
 
 ## 7. Critérios de aceite da feature (DoD)
 

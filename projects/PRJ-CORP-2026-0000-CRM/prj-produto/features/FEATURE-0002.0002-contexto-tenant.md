@@ -35,11 +35,25 @@ autenticado — a base do isolamento multi-tenant (meta: incidente zero).
 | BR-0003 | Nenhuma query pode escapar do filtro de tenant; query nativa também passa pelo filtro. |
 | BR-0004 | `tenant_id` nunca vem de parâmetro do cliente — sempre do contexto autenticado. |
 
+## 4. Fluxo
+
+```mermaid
+flowchart LR
+    A["Requisição autenticada"] --> B["Extrai tenant_id do token"]
+    B --> C["TenantContext"]
+    C --> D["Hibernate @Filter aplica o tenant"]
+    D --> E["Query escopada ao tenant"]
+```
+
 ## 5. User stories desta feature
 
 | ID | História | Critérios |
 |---|---|---|
 | [US-FEAT-0002.0002-0003](../user-stories/US-FEAT-0002.0002-0003-tenant-context-filtro.md) | Derivar tenant_id do token e filtrar queries | 3 AC |
+
+## 6. Pendências resolvidas → hub
+
+— (nenhuma pendência resolvida até o momento).
 
 ## 7. Critérios de aceite da feature (DoD)
 

@@ -10,6 +10,10 @@
 |---|---|---|---|---|
 | PENDENCY-0003 | Kestra como componente de plataforma — exige ADR + blueprint na `platform-standards` antes de entrar no MVP | Arquiteto + Tech lead | — | ⬜ aberta |
 | PENDENCY-0005 | Frontend mobile (React Native) — evolução; estrutura reservada em `frontend/mobile/` | PM/PO + Engenharia | — | ⬜ aberta |
+| PENDENCY-0011 | **Matriz de papéis × recursos (RBAC)** — definir papéis (`tenant_admin`, `sales`, `viewer`…) e permissões por recurso/ação (`party:*`, `lead:*`) antes da Sprint 2 | PM/PO + Tech lead | antes do Planning da Sprint 2 | ⬜ aberta |
+| PENDENCY-0012 | **Unicidade de identificador fiscal por tenant** — CPF/CNPJ único no tenant? normalização e tratamento de duplicidade (409) | PM/PO + Arquiteto | antes do Planning da Sprint 2 | ⬜ aberta |
+| PENDENCY-0013 | **Schema/campos do lead + origem canônica** — campos do formulário do portal, `source`/`medium`/`campaign` e consentimento LGPD | PM/PO + Comercial | antes do Planning da Sprint 2 | ⬜ aberta |
+| PENDENCY-0014 | **Idempotência/dedup de leads** — chave de idempotência, retenção e regra de deduplicação (e-mail/telefone) | Tech lead + Arquiteto | antes do Planning da Sprint 2 | ⬜ aberta |
 
 ## Respondidas
 

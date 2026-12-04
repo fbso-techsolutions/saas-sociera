@@ -9,9 +9,9 @@
 | **Requisitos** | B-REQ-06 |
 | **Depende de** | FEATURE-0009.0002 (endpoint) |
 | **Entra depois** | — |
-| **User stories** | — (a criar — Sprint 2) |
-| **🔒 Travada por** | — (livre) |
-| **Status** | 📝 Rascunho (2026-11-26) |
+| **User stories** | [US-0009 — Mapeamento de campos/origem](../user-stories/US-FEAT-0009.0003-0009-mapeamento-campos-origem.md) |
+| **🔒 Travada por** | PENDENCY-0013 (origem canônica) |
+| **Status** | 📝 Rascunho — Sprint 2 (stretch — 2026-12-04) |
 
 ## 1. Objetivo de negócio
 
@@ -27,10 +27,42 @@ Mapear os campos do formulário do portal para o schema do lead, preservando a o
 ### Fora (nesta feature)
 - Analytics/GA4 → portal-fbso (FEATURE-0006.0001).
 
+## 3. Regras de negócio
+
+| ID | Regra |
+|---|---|
+| BR-0002 | O tenant é sempre derivado do token autenticado — nunca de parâmetro do cliente. |
+| — (a numerar) | Campos do formulário mapeados 1:1 para o schema do lead — [PENDENCY-0013](../../pendencias.md). |
+| — (a numerar) | `source`/`medium`/`campaign` persistidos com valores canônicos versionados — [PENDENCY-0013](../../pendencias.md). |
+| — (a numerar) | Consentimento LGPD ausente/inválido → 400 e nada é persistido. |
+
+## 4. Fluxo
+
+```mermaid
+flowchart LR
+    A["Lead recebido"] --> B{"Campos obrigatórios?"}
+    B -->|"não"| C["400"]
+    B -->|"sim"| D{"Consentimento válido?"}
+    D -->|"não"| C
+    D -->|"sim"| E["Mapeia contato/interesse/organização"]
+    E --> F["Normaliza source/medium/campaign"]
+    F --> G["Persiste lead com origem"]
+```
+
+## 5. User stories desta feature
+
+| ID | História | Critérios |
+|---|---|---|
+| [US-FEAT-0009.0003-0009](../user-stories/US-FEAT-0009.0003-0009-mapeamento-campos-origem.md) | Mapear campos e origem de aquisição | 3 AC |
+
+## 6. Pendências resolvidas → hub
+
+— (nenhuma pendência resolvida até o momento).
+
 ## 7. Critérios de aceite da feature (DoD)
 
 - [ ] Lead chega com `source`/`medium`/`campaign` preenchidos e status correto.
 
 ## 8. Decisões pendentes deste documento
 
-1. `[ ]` Valores canônicos de origem — com PM/PO + Comercial.
+1. `[ ]` Valores canônicos de origem — [PENDENCY-0013](../../pendencias.md).

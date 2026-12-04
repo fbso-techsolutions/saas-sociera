@@ -35,11 +35,26 @@ automatizado, que um tenant não acessa dados de outro — cumprindo o critério
 |---|---|
 | BR-0005 | Sem `app.current_tenant` definido, o banco nega acesso (fail-closed). |
 
+## 4. Fluxo
+
+```mermaid
+flowchart LR
+    A["Requisição autenticada"] --> B["SET LOCAL app.current_tenant"]
+    B --> C["RLS policy filtra as linhas"]
+    C --> D{"tenant da linha = sessão?"}
+    D -->|"sim"| E["Retorna dados"]
+    D -->|"não"| F["0 linhas / acesso negado"]
+```
+
 ## 5. User stories desta feature
 
 | ID | História | Critérios |
 |---|---|---|
 | [US-FEAT-0002.0004-0004](../user-stories/US-FEAT-0002.0004-0004-rls-isolamento.md) | Aplicar RLS e testar isolamento entre tenants | 3 AC |
+
+## 6. Pendências resolvidas → hub
+
+1. ✅ `PENDENCY-0010` — papéis `sociera_app`/`sociera_migrator` e migração via Flyway CLI (ADR-007) → [hub](../../pendencias.md).
 
 ## 7. Critérios de aceite da feature (DoD)
 

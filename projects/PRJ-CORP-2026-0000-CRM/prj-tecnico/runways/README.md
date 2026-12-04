@@ -7,4 +7,4 @@
 | — | — | — | — |
 
 > Candidatos (a confirmar): multi-tenancy/RLS como base arquitetural, Outbox/eventos (Fase 2),
-> Kestra (Fase 3 — pendente de ADR). Ver [arquitetura](../../../docs/tecnico/arquitetura/README.md).
+> Kestra (Fase 3 — pendente de ADR). Ver [arquitetura](../../../../docs/tecnico/arquitetura/README.md).
