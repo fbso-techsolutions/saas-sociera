@@ -20,7 +20,8 @@ jobs:
         working-directory: backend
 
     # PostgreSQL para os testes de integração (ex.: TenantFilterTest, @QuarkusTest).
-    # Flyway roda na subida do teste e cria o schema; o app de teste usa localhost:5432.
+    # O schema é criado pelo Flyway CLI ANTES do `./mvnw verify` (ADR-007); o app de teste
+    # usa localhost:5432. O runtime nunca migra (`migrate-at-start=false`).
     services:
       postgres:
         image: postgres:17-alpine
@@ -52,6 +53,49 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache: maven
 
+      # Provisiona os papéis de banco (ADR-007): migrator (Flyway CLI) e app (runtime).
+      # O script é o mesmo do init local; no CI roda num container com PGHOST=localhost.
+      - name: Provisionar papéis do banco (migrator + app)
+        run: |
+          docker run --rm --network host \
+            -e POSTGRES_USER=sociera \
+            -e POSTGRES_DB=sociera \
+            -e PGHOST=localhost \
+            -e PGPASSWORD=sociera \
+            -e DB_MIGRATOR_USER=sociera_migrator \
+            -e DB_MIGRATOR_PASSWORD=sociera_migrator \
+            -e DB_APP_USER=sociera_app \
+            -e DB_APP_PASSWORD=sociera_app \
+            -v "${{ github.workspace }}/infra/postgres/init:/init:ro" \
+            postgres:17-alpine bash /init/02-roles.sh
+
+      # Migração exclusiva via CLI, como o migrator. O app de teste nunca recebe essa credencial.
+      - name: Aplicar migrations (Flyway CLI)
+        run: |
+          docker run --rm --network host \
+            -v "${{ github.workspace }}/backend/app/src/main/resources/db/migration:/flyway/sql:ro" \
+            flyway/flyway:13.12.2 \
+            -url=jdbc:postgresql://localhost:5432/sociera \
+            -user=sociera_migrator \
+            -password=sociera_migrator \
+            -connectRetries=10 \
+            -locations=filesystem:/flyway/sql \
+            migrate
+
+      # PR → valida as migrations no Postgres efêmero (o push em develop/release/main é o
+      # workflow `migrate-sociera.yml`, que aplica no ambiente real via GitHub Environments).
+      - name: Validar migrations (Flyway CLI)
+        run: |
+          docker run --rm --network host \
+            -v "${{ github.workspace }}/backend/app/src/main/resources/db/migration:/flyway/sql:ro" \
+            flyway/flyway:13.12.2 \
+            -url=jdbc:postgresql://localhost:5432/sociera \
+            -user=sociera_migrator \
+            -password=sociera_migrator \
+            -connectRetries=10 \
+            -locations=filesystem:/flyway/sql \
+            validate
+
       # ── FUTURO (deferido — ADR-011 / padrão da org) ──────────────────────────────
       # Checkstyle como lint de código Java. Bloqueado por: `coding-standards-java.md` e
       # `configs/` (checkstyle) ainda não existem na platform-standards. Ativar quando houver
@@ -67,6 +111,12 @@ jobs:
       # Retry: o download do Maven pelo wrapper é intermitente (wget sem retry eficaz em rede
       # transitória); re-rodar o `./mvnw` re-tenta o download.
       - name: Build + Test
+        env:
+          # Runtime (app) × testes (seed privilegiado) — ver application.properties.
+          DB_APP_USER: sociera_app
+          DB_APP_PASSWORD: sociera_app
+          DB_MIGRATOR_USER: sociera_migrator
+          DB_MIGRATOR_PASSWORD: sociera_migrator
         run: |
           for attempt in 1 2 3; do
             echo "▶ ./mvnw verify — tentativa $attempt/3"

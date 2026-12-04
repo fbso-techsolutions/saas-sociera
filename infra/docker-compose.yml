@@ -4,10 +4,14 @@
 # O CI (`call-ci-infra-sociera.yml`) copia `.env.example` → `.env` antes de subir.
 #
 # Uso:
-#   docker compose up -d    # sobe tudo (healthcheck verde)
-#   docker compose ps       # status + health
-#   docker compose down     # para (preserva o volume)
-#   docker compose down -v  # reset total (apaga o volume e recria do zero)
+#   docker compose up -d --wait postgres keycloak  # sobe a infra (healthcheck verde)
+#   docker compose run --rm flyway                 # aplica migrations (Flyway CLI, migrator)
+#   docker compose ps                              # status + health
+#   docker compose down                            # para (preserva o volume)
+#   docker compose down -v                         # reset total (apaga o volume e recria do zero)
+#
+# `flyway` é one-shot: não use `up -d --wait` sem listar os serviços (o container sai com 0 e o
+# `--wait` interpreta como falha). Rode-o via `docker compose run --rm flyway`.
 services:
   postgres:
     image: postgres:17-alpine
@@ -16,6 +20,11 @@ services:
       POSTGRES_DB: sociera
       POSTGRES_USER: sociera
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sociera}
+      # Provisionados por ./postgres/init/02-roles.sh no primeiro boot (ADR-007).
+      DB_MIGRATOR_USER: ${DB_MIGRATOR_USER:-sociera_migrator}
+      DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:-sociera_migrator}
+      DB_APP_USER: ${DB_APP_USER:-sociera_app}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:-sociera_app}
     ports:
       - "5432:5432"
     volumes:
@@ -26,6 +35,23 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Migração exclusiva via Flyway CLI (ADR-007). O serviço da aplicação roda como
+  # `sociera_app` e nunca recebe a credencial de migração.
+  flyway:
+    image: flyway/flyway:13.12.2
+    environment:
+      FLYWAY_URL: jdbc:postgresql://postgres:5432/sociera
+      FLYWAY_USER: ${DB_MIGRATOR_USER:-sociera_migrator}
+      FLYWAY_PASSWORD: ${DB_MIGRATOR_PASSWORD:-sociera_migrator}
+      FLYWAY_CONNECT_RETRIES: "10"
+      FLYWAY_LOCATIONS: filesystem:/flyway/sql
+    command: ["migrate"]
+    volumes:
+      - ../backend/app/src/main/resources/db/migration:/flyway/sql:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.1

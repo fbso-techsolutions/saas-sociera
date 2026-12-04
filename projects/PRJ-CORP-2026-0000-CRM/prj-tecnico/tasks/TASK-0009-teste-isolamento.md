@@ -28,14 +28,20 @@ Provar, por teste automatizado, que um tenant não acessa dados de outro.
 | 2026-12-03 | `TenantRlsTest` (`@QuarkusTest`, raw JDBC): seed A+B como superuser; asserções como `sociera_app` | fail-closed (0 linhas) + cross-tenant (só A) | ✅ TEST PASSED |
 
 **Decisões/desvios:** o seed/limpeza roda como superuser (`sociera`); as asserções rodam com `SET LOCAL ROLE sociera_app` para cair sob a RLS. O teste é a prova dos 3 cenários Gherkin da story.
+**Atualização 2026-12-04 (ADR-007):** o seed passou a usar `sociera_migrator` (BYPASSRLS); as
+asserções continuam como `sociera_app` e agora provam também `usesuper=false`/`usebypassrls=false`.
 
 ## 5. Runbook
 
 ### 5.1 Validar (reproduzir a validação)
 
-Pré-requisitos: PostgreSQL no ar (`docker compose up -d`).
+Pré-requisitos: PostgreSQL no ar e migrations aplicadas pelo Flyway CLI (ADR-007).
 
 ```bash
+# na raiz do repo
+docker compose -f infra/docker-compose.yml up -d --wait postgres keycloak
+docker compose -f infra/docker-compose.yml run --rm flyway
+
 cd backend
 ./mvnw -B -pl app -am test -Dtest=TenantRlsTest -Dsurefire.failIfNoSpecifiedTests=false
 ```

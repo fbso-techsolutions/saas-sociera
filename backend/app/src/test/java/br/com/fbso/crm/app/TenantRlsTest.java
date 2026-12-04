@@ -15,8 +15,9 @@ import jakarta.inject.Inject;
 
 /**
  * Prova o critério da TASK-0008 (camada de banco): a RLS nega query sem {@code app.current_tenant}
- * (fail-closed, BR-0005) e isola tenants. O seed/limpeza roda como superuser (contorna a RLS);
- * as asserções rodam como {@code sociera_app} (não-superuser, sujeito à política).
+ * (fail-closed, BR-0005) e isola tenants. O datasource de teste é o {@code sociera_migrator}
+ * (BYPASSRLS) apenas para seed/limpeza; as asserções trocam para {@code sociera_app} na mesma
+ * conexão ({@code SET LOCAL ROLE}), provando o papel de runtime de menor privilégio (ADR-007).
  */
 @QuarkusTest
 public class TenantRlsTest {
@@ -33,6 +34,15 @@ public class TenantRlsTest {
         seed(TENANT_B);
 
         try (Connection conn = dataSource.getConnection()) {
+            // Cenário 0: o papel de runtime não é superuser nem bypassa a RLS.
+            conn.setAutoCommit(false);
+            try (Statement stmt = conn.createStatement()) {
+                stmt.execute("SET LOCAL ROLE sociera_app");
+                assertRuntimeRole(stmt);
+            } finally {
+                conn.rollback();
+            }
+
             // Cenário 2 (fail-closed): como sociera_app, sem app.current_tenant → 0 linhas.
             conn.setAutoCommit(false);
             try (Statement stmt = conn.createStatement()) {
@@ -65,12 +75,37 @@ public class TenantRlsTest {
             } finally {
                 conn.rollback();
             }
+
+            // Cenário 3: INSERT sem app.current_tenant é rejeitado pelo WITH CHECK da policy.
+            conn.setAutoCommit(false);
+            try (Statement stmt = conn.createStatement()) {
+                stmt.execute("SET LOCAL ROLE sociera_app");
+                Assertions.assertThrows(SQLException.class, () -> stmt.executeUpdate(
+                    "INSERT INTO common.outbox_events"
+                        + " (id, tenant_id, event_type, aggregate_id, payload, created_at)"
+                        + " VALUES ('" + UUID.randomUUID() + "', '" + TENANT_A + "', 'rls-test', '"
+                        + UUID.randomUUID() + "', '{}', NOW())"),
+                    "INSERT sem app.current_tenant deveria violar a policy RLS");
+            } finally {
+                conn.rollback();
+            }
         } finally {
             cleanup();
         }
     }
 
-    /** Seed como superuser (contorna a RLS) — o `sociera` é dono da conexão do datasource. */
+    /** Confirma que o papel de runtime é exatamente `sociera_app`, sem poderes de bypass. */
+    private void assertRuntimeRole(Statement stmt) throws SQLException {
+        try (ResultSet rs = stmt.executeQuery(
+             "SELECT current_user, usesuper, usebypassrls FROM pg_user WHERE usename = current_user")) {
+            Assertions.assertTrue(rs.next(), "pg_user deveria retornar o papel atual");
+            Assertions.assertEquals("sociera_app", rs.getString("current_user"));
+            Assertions.assertFalse(rs.getBoolean("usesuper"), "sociera_app não pode ser superuser");
+            Assertions.assertFalse(rs.getBoolean("usebypassrls"), "sociera_app não pode bypassar RLS");
+        }
+    }
+
+    /** Seed como migrator (BYPASSRLS) — contorna a RLS só para montar o cenário. */
     private void seed(UUID tenantId) throws SQLException {
         try (Connection conn = dataSource.getConnection();
              Statement stmt = conn.createStatement()) {

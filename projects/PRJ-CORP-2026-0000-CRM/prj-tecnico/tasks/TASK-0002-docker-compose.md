@@ -32,6 +32,8 @@ Subir o ambiente local com PostgreSQL 17+ e Keycloak auto-hospedado.
 | 2026-12-01 | `./mvnw quarkus:dev -pl app` | Flyway V1/V2 + app em `:8080` | ✅ |
 
 **Decisões/desvios:** **bancos separados** (Keycloak ≠ app) — o Flyway falhou com "non-empty schema public" porque o Keycloak escreveu no mesmo banco; corrigido com `keycloak` em banco próprio · `quarkus-rest` adicionado (o `quarkus.http.port` era ignorado sem HTTP).
+**Atualização 2026-12-04 (ADR-007):** o app não migra mais no boot; o Flyway roda como
+`sociera_migrator` via serviço `flyway` do compose. O runtime conecta como `sociera_app`.
 
 ## 5. Runbook
 
@@ -40,12 +42,13 @@ Subir o ambiente local com PostgreSQL 17+ e Keycloak auto-hospedado.
 ```bash
 cd infra
 docker compose config                        # valida o YAML
-docker compose up -d                         # sobe postgres + keycloak
+docker compose up -d --wait postgres keycloak # sobe postgres + keycloak
+docker compose run --rm flyway               # aplica migrations (Flyway CLI)
 docker compose ps                            # espera os dois `healthy`
 
 cd ../backend
 ./mvnw install -DskipTests                   # instala os módulos no ~/.m2
-./mvnw quarkus:dev -pl app                   # sobe o app (Flyway V1/V2)
+./mvnw quarkus:dev -pl app                   # sobe o app como sociera_app (não migra)
 
 # conferir os schemas (outro terminal):
 docker exec -it sociera-postgres psql -U sociera -d sociera -c '\dn'

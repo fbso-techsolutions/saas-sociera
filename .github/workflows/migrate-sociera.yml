@@ -1,0 +1,82 @@
+name: Migrate Sociera (Flyway)
+
+# CD de banco (ADR-007): aplica migrations no ambiente correspondente à branch.
+# - PR → validação no Postgres efêmero (`call-ci-backend-sociera.yml`).
+# - push em develop/release/*/main → Flyway CLI no banco real do GitHub Environment.
+#
+# Secrets por environment (Settings → Environments):
+#   DB_URL · DB_MIGRATOR_USER · DB_MIGRATOR_PASSWORD
+# Enquanto não houver banco/CD configurado, o step de checagem pula a migração com um notice.
+on:
+  push:
+    branches:
+      - develop
+      - 'release/v*'
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrate-sociera-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    name: Flyway migrate (${{ github.ref_name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: ${{ github.ref_name == 'main' && 'production' || startsWith(github.ref_name, 'release/') && 'staging' || 'development' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Guard: sem DB_URL o ambiente ainda não foi provisionado. Não falha o push; apenas
+      # registra o notice (o deploy também não existe). Quando o secret existir, migra.
+      - name: Verificar secrets de migração
+        id: check
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+        run: |
+          if [ -z "${DB_URL:-}" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::DB_URL não configurado no environment; migração pulada."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Flyway info
+        if: steps.check.outputs.configured == 'true'
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+          DB_MIGRATOR_USER: ${{ secrets.DB_MIGRATOR_USER }}
+          DB_MIGRATOR_PASSWORD: ${{ secrets.DB_MIGRATOR_PASSWORD }}
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}/backend/app/src/main/resources/db/migration:/flyway/sql:ro" \
+            flyway/flyway:13.12.2 \
+            -url="$DB_URL" \
+            -user="$DB_MIGRATOR_USER" \
+            -password="$DB_MIGRATOR_PASSWORD" \
+            -connectRetries=10 \
+            -locations=filesystem:/flyway/sql \
+            info
+
+      - name: Flyway migrate
+        if: steps.check.outputs.configured == 'true'
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+          DB_MIGRATOR_USER: ${{ secrets.DB_MIGRATOR_USER }}
+          DB_MIGRATOR_PASSWORD: ${{ secrets.DB_MIGRATOR_PASSWORD }}
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}/backend/app/src/main/resources/db/migration:/flyway/sql:ro" \
+            flyway/flyway:13.12.2 \
+            -url="$DB_URL" \
+            -user="$DB_MIGRATOR_USER" \
+            -password="$DB_MIGRATOR_PASSWORD" \
+            -connectRetries=10 \
+            -locations=filesystem:/flyway/sql \
+            migrate

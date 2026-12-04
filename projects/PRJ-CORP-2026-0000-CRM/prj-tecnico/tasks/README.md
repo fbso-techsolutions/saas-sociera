@@ -15,6 +15,7 @@
 | [TASK-0007](TASK-0007-filter-tenant.md) | Filtro tenant | US-0002.0002-0003 | ✅ Entregue |
 | [TASK-0008](TASK-0008-rls.md) | RLS | US-0002.0004-0004 | ✅ Entregue |
 | [TASK-0009](TASK-0009-teste-isolamento.md) | Teste isolamento | US-0002.0004-0004 | ✅ Entregue |
+| [TASK-0010](TASK-0010-migracao-flyway-papeis.md) | Migração via Flyway CLI e papéis de banco | FEATURE-0002.0004 §8 · ADR-007 | ✅ Entregue |
 
 ## Estrutura do card de task
 

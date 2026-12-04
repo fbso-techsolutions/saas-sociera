@@ -47,4 +47,4 @@ automatizado, que um tenant não acessa dados de outro — cumprindo o critério
 
 ## 8. Decisões pendentes deste documento
 
-1. `[ ]` Papel de banco usado pela aplicação — com o Arquiteto (Ricardo David).
+1. `[x]` Papel de banco usado pela aplicação — **`sociera_app`** (runtime, `NOSUPERUSER`/`NOBYPASSRLS`, sem DDL) e **`sociera_migrator`** (Flyway CLI, dono dos schemas/tabelas). Migração via **Flyway CLI em todos os ambientes**; `migrate-at-start=false` e `validate-at-start=true` no serviço — [ADR-007](../../../../docs/tecnico/arquitetura/adrs/adr-007-papeis-banco-migracao.md).
