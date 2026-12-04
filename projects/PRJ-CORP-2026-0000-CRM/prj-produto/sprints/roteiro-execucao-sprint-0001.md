@@ -14,5 +14,8 @@
 | 8 | [TASK-0008 — RLS](../../prj-tecnico/tasks/TASK-0008-rls.md) | [TASK-0007](../../prj-tecnico/tasks/TASK-0007-filter-tenant.md) | Thiago Daniel | 16–17/12 |
 | 9 | [TASK-0009 — Teste isolamento](../../prj-tecnico/tasks/TASK-0009-teste-isolamento.md) | [TASK-0008](../../prj-tecnico/tasks/TASK-0008-rls.md) | Patricia Varra | 17–18/12 |
 
+> **Pós-sprint (2026-12-04):** [TASK-0010 — Migração Flyway + papéis](../../prj-tecnico/tasks/TASK-0010-migracao-flyway-papeis.md)
+> (dívida técnica, ADR-007) — executada fora da janela planejada.
+>
 > **Review:** 18/12. **Retro:** 18/12 (após a review). Backend é o caminho crítico (Thiago, 26h);
 > Felipe (frontend) apoia em testes/setup e na base React da [TASK-0001](../../prj-tecnico/tasks/TASK-0001-estrutura-monorepo.md).
