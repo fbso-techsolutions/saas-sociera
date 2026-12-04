@@ -6,6 +6,7 @@ name: CI Sociera
 on:
   pull_request:
     branches: [develop]
+  workflow_dispatch:
 
 permissions:
   contents: read
