@@ -7,7 +7,7 @@
 | **Sprint** | 07/12 – 18/12/2026 · 10 dias úteis |
 | **Escopo** | 4 stories + 3 enablers |
 | **WIP `Em execução`** | 0 / limite |
-| **Atualizado** | 03/12/2026 |
+| **Atualizado** | 04/12/2026 (Sprint concluída) |
 
 ## Itens
 

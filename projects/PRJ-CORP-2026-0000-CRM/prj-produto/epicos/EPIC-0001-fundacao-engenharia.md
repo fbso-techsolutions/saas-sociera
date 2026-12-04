@@ -7,7 +7,7 @@
 | B-REQs atendidas | — (enabler de habilitação) |
 | Features | 4 — `FEATURE-0001.0001` … `FEATURE-0001.0004` |
 | Prioridade | Onda 1-Must (Fase 0) |
-| Status | 📝 Rascunho (2026-11-26) |
+| Status | ✅ Revisado (2026-12-04) |
 
 ## 1. Objetivo
 
@@ -25,10 +25,10 @@
 
 | Item | Título | Status |
 |---|---|---|
-| [ENABLER-0001](../../prj-tecnico/enablers/ENABLER-0001-repositorio-estrutura.md) | Repositório e estrutura monorepo | Sprint 1 |
-| [ENABLER-0002](../../prj-tecnico/enablers/ENABLER-0002-ambientes-locais.md) | Ambientes locais (Docker Compose) | Sprint 1 |
-| [ENABLER-0003](../../prj-tecnico/enablers/ENABLER-0003-ci-github-actions.md) | Padrões de código e CI | Sprint 1 |
-| [ADR-001…004](../../../../docs/tecnico/arquitetura/adrs/INDEX.md) | ADRs de decisões arquiteturais | ✅ feito |
+| [ENABLER-0001](../../prj-tecnico/enablers/ENABLER-0001-repositorio-estrutura.md) | Repositório e estrutura monorepo | ✅ Entregue |
+| [ENABLER-0002](../../prj-tecnico/enablers/ENABLER-0002-ambientes-locais.md) | Ambientes locais (Docker Compose) | ✅ Entregue |
+| [ENABLER-0003](../../prj-tecnico/enablers/ENABLER-0003-ci-github-actions.md) | Padrões de código e CI | ✅ Entregue |
+| [ADR-001…004](../../../../docs/tecnico/arquitetura/adrs/INDEX.md) | ADRs de decisões arquiteturais | ✅ Entregue |
 
 ## 4. Decisões pendentes
 

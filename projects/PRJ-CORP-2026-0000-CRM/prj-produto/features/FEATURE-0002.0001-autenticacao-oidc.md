@@ -45,9 +45,9 @@ identidade que é a base do contexto de tenant e do controle de acesso.
 
 ## 7. Critérios de aceite da feature (DoD)
 
-- [ ] Requisição sem token é rejeitada (401); com token válido, autenticada.
-- [ ] Realm/client Keycloak versionados (script/terraform) e reprodutíveis.
+- [x] Requisição sem token é rejeitada (401); com token válido, autenticada.
+- [x] Realm/client Keycloak versionados (script/terraform) e reprodutíveis.
 
 ## 8. Decisões pendentes deste documento
 
-1. `[ ]` Nome exato do realm e escopos de client — no refinamento técnico (dono: Romeu Augusto).
+1. `[x]` Nome exato do realm e escopos de client — **resolvido**: realm `sociera`, client `sociera-web` (SPA/PKCE) e scope `tenant` com mapper `tenant_id` (UUID) — [TASK-0004](../../prj-tecnico/tasks/TASK-0004-realm-client-keycloak.md).

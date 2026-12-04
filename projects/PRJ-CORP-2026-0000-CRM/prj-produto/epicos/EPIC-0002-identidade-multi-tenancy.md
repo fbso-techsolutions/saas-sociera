@@ -7,7 +7,7 @@
 | B-REQs atendidas | B-REQ-01 |
 | Features | 4 — `FEATURE-0002.0001` … `FEATURE-0002.0004` |
 | Prioridade | Onda 1-Must (Fase 1) |
-| Status | 📝 Rascunho (2026-11-26) |
+| Status | ✅ Revisado (2026-12-04) |
 
 ## 1. Objetivo
 

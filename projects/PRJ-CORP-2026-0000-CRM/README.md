@@ -12,8 +12,8 @@ Projeto de criação da **Sociera** — CRM próprio (simples) da FBSO Technolog
 
 | Fase | Nome | Status | Escopo |
 |---|---|---|---|
-| 0 | Preparação e decisões técnicas | 📝 Em formação | [PRD.md](PRD.md) §3 |
-| 1 | Core CRM + FBSO Tech Services | 🕓 Horizonte | Épicos 0001–0009 |
+| 0 | Preparação e decisões técnicas | ✅ Concluída | [PRD.md](PRD.md) §3 |
+| 1 | Core CRM + FBSO Tech Services | 🔄 Em execução | Épicos 0001–0009 |
 | 2 | Atendimento, SLA e eventos | 🕓 Horizonte | Épicos 0010–0012 |
 | 3 | Integração vertical + Kestra | 🕓 Horizonte | Épicos 0013–0014 |
 | 4 | Comercialização SaaS | 🕓 Horizonte | Épicos 0015–0016 |
@@ -23,7 +23,7 @@ Projeto de criação da **Sociera** — CRM próprio (simples) da FBSO Technolog
 | Pasta | Conteúdo |
 |---|---|
 | [prj-negocio/](prj-negocio) | Demanda (PEDIDO), B-REQ |
-| [prj-produto/](prj-produto) | Épicos, rastreabilidade (features/stories/sprints a criar) |
+| [prj-produto/](prj-produto) | Épicos, features, user stories, rastreabilidade e sprints |
 | [prj-tecnico/](prj-tecnico) | Enablers, runways |
 
 ## Controle do projeto
