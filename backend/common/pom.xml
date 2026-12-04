@@ -12,4 +12,23 @@
   <artifactId>sociera-common</artifactId>
   <name>Sociera — Common (kernel técnico + outbox)</name>
   <description>Kernel técnico: base entity, tenant context, tratamento de erro, abstração de eventos e o Outbox compartilhado (outbox_events). Sem regra de negócio.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-hibernate-orm-panache</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-arc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-oidc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-rest</artifactId>
+    </dependency>
+  </dependencies>
 </project>
