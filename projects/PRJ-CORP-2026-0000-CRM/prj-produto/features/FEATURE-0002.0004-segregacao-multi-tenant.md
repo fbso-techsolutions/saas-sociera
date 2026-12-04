@@ -43,7 +43,7 @@ automatizado, que um tenant não acessa dados de outro — cumprindo o critério
 
 ## 7. Critérios de aceite da feature (DoD)
 
-- [ ] Teste automatizado prova que tenant A não lê/escreve dados do tenant B (meta: incidente zero).
+- [x] Teste automatizado prova que tenant A não lê/escreve dados do tenant B (meta: incidente zero).
 
 ## 8. Decisões pendentes deste documento
 

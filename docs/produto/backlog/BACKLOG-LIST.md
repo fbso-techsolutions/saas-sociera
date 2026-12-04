@@ -5,7 +5,7 @@
 >
 > **Leitura — status:** `⬜ A fazer` · `🔄 Em execução` · `✅ Entregue` · `🕓 Adiada` · `❌ Cancelada`.
 
-## 1. Em execução / pronto (Sprint 1)
+## 1. Sprint 1 — concluída (entregues)
 
 | Check | Projeto | Feature | Tipo | ID | Título | Est. | Dono | Entregue por | Depende de | Status |
 |---|---|---|---|---|---|---|---|---|---|---|

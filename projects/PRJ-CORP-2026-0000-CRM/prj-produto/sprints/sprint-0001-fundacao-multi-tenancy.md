@@ -1,6 +1,6 @@
 # 🗓️ Sprint 1 — Fundação e Multi-tenancy · 07/12/2026 – 18/12/2026
 
-> **Status:** `Em execução` · **Sprint Goal:** "Estabelecer a fundação do Sociera (repo, ambientes, CI) com autenticação OIDC e isolamento multi-tenant em duas camadas." · **Board:** [board-sprint-0001.md](board-sprint-0001.md) · **Verdade única do corte:** este documento
+> **Status:** `✅ Concluída (2026-12-04)` · **Sprint Goal:** "Estabelecer a fundação do Sociera (repo, ambientes, CI) com autenticação OIDC e isolamento multi-tenant em duas camadas." · **Board:** [board-sprint-0001.md](board-sprint-0001.md) · **Verdade única do corte:** este documento
 
 | Campo | Valor |
 |---|---|
@@ -29,9 +29,9 @@ operável. Esta sprint destrava todo o restante do MVP.
 
 ### 1.3 Resultados esperados
 
-- [ ] Monorepo com base Quarkus + React compilando e com CI verde.
-- [ ] Ambiente local sobe (PostgreSQL + Keycloak) com autenticação OIDC funcional.
-- [ ] Isolamento multi-tenant em duas camadas com teste de cross-tenant provando "incidente zero".
+- [x] Monorepo com base Quarkus + React compilando e com CI verde.
+- [x] Ambiente local sobe (PostgreSQL + Keycloak) com autenticação OIDC funcional.
+- [x] Isolamento multi-tenant em duas camadas com teste de cross-tenant provando "incidente zero".
 
 ## 2. Escopo da Sprint (o corte)
 
@@ -93,8 +93,8 @@ operável. Esta sprint destrava todo o restante do MVP.
 
 ### 5.1 Critérios de sucesso da sprint
 
-- [ ] 3 enablers com critério de saída provado.
-- [ ] 4 stories com DoD fechado (autenticação + isolamento em duas camadas testado).
+- [x] 3 enablers com critério de saída provado.
+- [x] 4 stories com DoD fechado (autenticação + isolamento em duas camadas testado).
 
 ### 5.2 Definition of Done (DoD)
 

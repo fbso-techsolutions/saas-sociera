@@ -5,8 +5,8 @@
 
 | Épico | B-REQ | Features | Onda | Status |
 |---|---|---|---|---|
-| [EPIC-0001 — Fundação e Engenharia](EPIC-0001-fundacao-engenharia.md) | — (enabler) | 0001.0001…0001.0004 | 1-Must | 📝 Rascunho |
-| [EPIC-0002 — Identidade e Multi-tenancy](EPIC-0002-identidade-multi-tenancy.md) | B-REQ-01 | 0002.0001…0002.0004 | 1-Must | 📝 Rascunho |
+| [EPIC-0001 — Fundação e Engenharia](EPIC-0001-fundacao-engenharia.md) | — (enabler) | 0001.0001…0001.0004 | 1-Must | ✅ Revisado |
+| [EPIC-0002 — Identidade e Multi-tenancy](EPIC-0002-identidade-multi-tenancy.md) | B-REQ-01 | 0002.0001…0002.0004 | 1-Must | ✅ Revisado |
 | [EPIC-0003 — Cadastro de Parties](EPIC-0003-cadastro-parties.md) | B-REQ-02 | 0003.0001…0003.0003 | 1-Must | 📝 Rascunho |
 | [EPIC-0004 — Papéis e Relacionamentos](EPIC-0004-papeis-relacionamentos.md) | B-REQ-03 | 0004.0001 · 0004.0002 | 2-Should | 📝 Rascunho |
 | [EPIC-0005 — Pipeline Comercial](EPIC-0005-pipeline-comercial.md) | B-REQ-04 | 0005.0001 · 0005.0002 | 1-Must | 📝 Rascunho |

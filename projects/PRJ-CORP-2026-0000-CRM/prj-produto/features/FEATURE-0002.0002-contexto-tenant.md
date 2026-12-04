@@ -43,9 +43,9 @@ autenticado — a base do isolamento multi-tenant (meta: incidente zero).
 
 ## 7. Critérios de aceite da feature (DoD)
 
-- [ ] Toda query de entidade multitenant filtra por `tenant_id` automaticamente.
-- [ ] Tentativa de acesso com tenant forjado no payload é negada.
+- [x] Toda query de entidade multitenant filtra por `tenant_id` automaticamente.
+- [x] Tentativa de acesso com tenant forjado no payload é negada.
 
 ## 8. Decisões pendentes deste documento
 
-1. `[ ]` Confirmar a estratégia `@Filter` vs `@FilterDef` por entity — no refinamento técnico.
+1. `[x]` Confirmar a estratégia `@Filter` vs `@FilterDef` por entity — **resolvido**: `@FilterDef`/`@Filter` (`tenantFilter`) nas entidades Panache; query nativa coberta pela RLS — [TASK-0007](../../prj-tecnico/tasks/TASK-0007-filter-tenant.md).
