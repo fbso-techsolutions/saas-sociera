@@ -19,6 +19,23 @@ jobs:
       run:
         working-directory: backend
 
+    # PostgreSQL para os testes de integração (ex.: TenantFilterTest, @QuarkusTest).
+    # Flyway roda na subida do teste e cria o schema; o app de teste usa localhost:5432.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: sociera
+          POSTGRES_USER: sociera
+          POSTGRES_PASSWORD: sociera
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sociera -d sociera"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
