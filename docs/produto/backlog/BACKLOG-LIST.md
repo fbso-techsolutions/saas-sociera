@@ -9,25 +9,25 @@
 
 | Check | Projeto | Feature | Tipo | ID | Título | Est. | Dono | Entregue por | Depende de | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 🏁 | PRJ-CORP-2026-0000-CRM | EPIC-0001 | Enabler | ENABLER-0001 | [Repositório e estrutura monorepo](../prj-tecnico/enablers/ENABLER-0001-repositorio-estrutura.md) | 3 | Romeu Augusto | Sprint 1 | — | ✅ Entregue |
-| 🏁 | PRJ-CORP-2026-0000-CRM | EPIC-0001 | Enabler | ENABLER-0002 | [Ambientes locais](../prj-tecnico/enablers/ENABLER-0002-ambientes-locais.md) | 3 | Lourival Louro | Sprint 1 | ENABLER-0001 | ✅ Entregue |
-| 🏁 | PRJ-CORP-2026-0000-CRM | EPIC-0001 | Enabler | ENABLER-0003 | [CI (GitHub Actions)](../prj-tecnico/enablers/ENABLER-0003-ci-github-actions.md) | 2 | Romeu Augusto | Sprint 1 | ENABLER-0001 | ✅ Entregue |
-| 🏁 | PRJ-CORP-2026-0000-CRM | FEATURE-0002.0001 | User Story | US-FEAT-0002.0001-0001 | [Realm + client Keycloak](../prj-produto/user-stories/US-FEAT-0002.0001-0001-realm-client-keycloak.md) | 3 | Romeu Augusto | Sprint 1 | ENABLER-0002 | ✅ Entregue |
-| 🏁 | PRJ-CORP-2026-0000-CRM | FEATURE-0002.0001 | User Story | US-FEAT-0002.0001-0002 | [Auth OIDC backend](../prj-produto/user-stories/US-FEAT-0002.0001-0002-autenticacao-oidc-backend.md) | 5 | Thiago Daniel | Sprint 1 | US-0002.0001-0001 | ✅ Entregue |
-| 🏁 | PRJ-CORP-2026-0000-CRM | FEATURE-0002.0002 | User Story | US-FEAT-0002.0002-0003 | [Tenant context (Hibernate @Filter)](../prj-produto/user-stories/US-FEAT-0002.0002-0003-tenant-context-filtro.md) | 5 | Thiago Daniel | Sprint 1 | US-0002.0001-0002 | ✅ Entregue |
-| 👷 | PRJ-CORP-2026-0000-CRM | FEATURE-0002.0004 | User Story | US-FEAT-0002.0004-0004 | [RLS + teste de isolamento](../prj-produto/user-stories/US-FEAT-0002.0004-0004-rls-isolamento.md) | 5 | Thiago Daniel | Sprint 1 | US-0002.0002-0003 | ⬜ A fazer |
+| 🏁 | PRJ-CORP-2026-0000-CRM | EPIC-0001 | Enabler | ENABLER-0001 | [Repositório e estrutura monorepo](../../../projects/PRJ-CORP-2026-0000-CRM/prj-tecnico/enablers/ENABLER-0001-repositorio-estrutura.md) | 3 | Romeu Augusto | Sprint 1 | — | ✅ Entregue |
+| 🏁 | PRJ-CORP-2026-0000-CRM | EPIC-0001 | Enabler | ENABLER-0002 | [Ambientes locais](../../../projects/PRJ-CORP-2026-0000-CRM/prj-tecnico/enablers/ENABLER-0002-ambientes-locais.md) | 3 | Lourival Louro | Sprint 1 | ENABLER-0001 | ✅ Entregue |
+| 🏁 | PRJ-CORP-2026-0000-CRM | EPIC-0001 | Enabler | ENABLER-0003 | [CI (GitHub Actions)](../../../projects/PRJ-CORP-2026-0000-CRM/prj-tecnico/enablers/ENABLER-0003-ci-github-actions.md) | 2 | Romeu Augusto | Sprint 1 | ENABLER-0001 | ✅ Entregue |
+| 🏁 | PRJ-CORP-2026-0000-CRM | FEATURE-0002.0001 | User Story | US-FEAT-0002.0001-0001 | [Realm + client Keycloak](../../../projects/PRJ-CORP-2026-0000-CRM/prj-produto/user-stories/US-FEAT-0002.0001-0001-realm-client-keycloak.md) | 3 | Romeu Augusto | Sprint 1 | ENABLER-0002 | ✅ Entregue |
+| 🏁 | PRJ-CORP-2026-0000-CRM | FEATURE-0002.0001 | User Story | US-FEAT-0002.0001-0002 | [Auth OIDC backend](../../../projects/PRJ-CORP-2026-0000-CRM/prj-produto/user-stories/US-FEAT-0002.0001-0002-autenticacao-oidc-backend.md) | 5 | Thiago Daniel | Sprint 1 | US-0002.0001-0001 | ✅ Entregue |
+| 🏁 | PRJ-CORP-2026-0000-CRM | FEATURE-0002.0002 | User Story | US-FEAT-0002.0002-0003 | [Tenant context (Hibernate @Filter)](../../../projects/PRJ-CORP-2026-0000-CRM/prj-produto/user-stories/US-FEAT-0002.0002-0003-tenant-context-filtro.md) | 5 | Thiago Daniel | Sprint 1 | US-0002.0001-0002 | ✅ Entregue |
+| 👷 | PRJ-CORP-2026-0000-CRM | FEATURE-0002.0004 | User Story | US-FEAT-0002.0004-0004 | [RLS + teste de isolamento](../../../projects/PRJ-CORP-2026-0000-CRM/prj-produto/user-stories/US-FEAT-0002.0004-0004-rls-isolamento.md) | 5 | Thiago Daniel | Sprint 1 | US-0002.0002-0003 | ⬜ A fazer |
 
 ## 2. Features (backlog de produto)
 
 | Check | Projeto | Feature | Tipo | ID | Título | Est. | Depende de | Status |
 |---|---|---|---|---|---|---|---|---|
-| 🏁 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0002.0001 | [Autenticação OIDC](../prj-produto/features/FEATURE-0002.0001-autenticacao-oidc.md) | — | ENABLER-0002 | ✅ Entregue |
-| 🏁 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0002.0002 | [Contexto de tenant](../prj-produto/features/FEATURE-0002.0002-contexto-tenant.md) | — | 0002.0001 | ✅ Entregue |
-| 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0002.0003 | [RBAC](../prj-produto/features/FEATURE-0002.0003-rbac.md) | — | 0002.0001 | ⬜ A fazer |
-| 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0002.0004 | [Segregação multi-tenant](../prj-produto/features/FEATURE-0002.0004-segregacao-multi-tenant.md) | — | 0002.0002 | ⬜ A fazer |
-| 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0009.0001 | [Contrato de solução](../prj-produto/features/FEATURE-0009.0001-contrato-solucao-lead.md) | — | 0002.0001 | ⬜ A fazer |
-| 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0009.0002 | [Endpoint de ingestão](../prj-produto/features/FEATURE-0009.0002-endpoint-ingestao-lead.md) | — | 0009.0001 | ⬜ A fazer |
-| 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0009.0003 | [Mapeamento campos/origem](../prj-produto/features/FEATURE-0009.0003-mapeamento-campos-origem.md) | — | 0009.0002 | ⬜ A fazer |
+| 🏁 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0002.0001 | [Autenticação OIDC](../../../projects/PRJ-CORP-2026-0000-CRM/prj-produto/features/FEATURE-0002.0001-autenticacao-oidc.md) | — | ENABLER-0002 | ✅ Entregue |
+| 🏁 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0002.0002 | [Contexto de tenant](../../../projects/PRJ-CORP-2026-0000-CRM/prj-produto/features/FEATURE-0002.0002-contexto-tenant.md) | — | 0002.0001 | ✅ Entregue |
+| 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0002.0003 | [RBAC](../../../projects/PRJ-CORP-2026-0000-CRM/prj-produto/features/FEATURE-0002.0003-rbac.md) | — | 0002.0001 | ⬜ A fazer |
+| 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0002.0004 | [Segregação multi-tenant](../../../projects/PRJ-CORP-2026-0000-CRM/prj-produto/features/FEATURE-0002.0004-segregacao-multi-tenant.md) | — | 0002.0002 | ⬜ A fazer |
+| 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0009.0001 | [Contrato de solução](../../../projects/PRJ-CORP-2026-0000-CRM/prj-produto/features/FEATURE-0009.0001-contrato-solucao-lead.md) | — | 0002.0001 | ⬜ A fazer |
+| 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0009.0002 | [Endpoint de ingestão](../../../projects/PRJ-CORP-2026-0000-CRM/prj-produto/features/FEATURE-0009.0002-endpoint-ingestao-lead.md) | — | 0009.0001 | ⬜ A fazer |
+| 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0009.0003 | [Mapeamento campos/origem](../../../projects/PRJ-CORP-2026-0000-CRM/prj-produto/features/FEATURE-0009.0003-mapeamento-campos-origem.md) | — | 0009.0002 | ⬜ A fazer |
 | 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0003.0001 | Cadastro de Parties (PF/PJ) | — | 0002.0004 | 🕓 Adiada |
 | 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0003.0002 | Busca e filtros | — | 0003.0001 | 🕓 Adiada |
 | 💡 | PRJ-CORP-2026-0000-CRM | — | Feature | FEATURE-0003.0003 | Atributos customizados (JSONB) | — | 0003.0001 | 🕓 Adiada |
