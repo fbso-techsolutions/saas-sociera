@@ -20,7 +20,8 @@
 
 - **FK** só dentro do módulo; entre módulos = **UUID sem FK** (validação via contrato `api`).
 - **Contratos** públicos em pacote `api` (interface + record/DTO); eventos via Outbox (`outbox_events`, sem broker).
-- **RLS**: `tenant_id UUID` (claim Keycloak), variável `app.current_tenant_id`, política PERMISSIVE, `SET LOCAL`.
+- **RLS**: `tenant_id UUID` (claim Keycloak), variável `app.current_tenant`, política PERMISSIVE, `SET LOCAL`.
+  Escritas multitenant passam por beans `@Transactional @TenantAware` (ex.: `OutboxWriter`).
 
 ## Build / run
 
@@ -28,8 +29,25 @@
 sdk env                    # ativa JDK Mandrel 25.0.4.1 (.sdkmanrc)
 cd backend
 ./mvnw -B compile          # compila todos os módulos
+./mvnw -B install          # instala os módulos (o dev mode usa o artefato local)
 ./mvnw -B quarkus:dev -pl app  # sobe o app em dev (módulo de composição)
 ```
+
+### Banco e migrations (ADR-007)
+
+O serviço conecta como **`sociera_app`** (`NOSUPERUSER`, `NOBYPASSRLS`, sem DDL) e **não
+migra** (`quarkus.flyway.migrate-at-start=false`). As migrations são aplicadas pelo **Flyway
+CLI** como `sociera_migrator`:
+
+```bash
+# na raiz do repo, com a infra no ar
+docker compose -f infra/docker-compose.yml up -d --wait postgres keycloak
+docker compose -f infra/docker-compose.yml run --rm flyway
+```
+
+O `validate-at-start=true` só valida o histórico (leitura) e falha cedo se o banco estiver
+atrás do build. Em testes, o datasource usa o `sociera_migrator` para seed; as asserções de RLS
+trocam para `sociera_app` com `SET LOCAL ROLE`.
 
 > ✅ O Maven Wrapper (`./mvnw`) está commitado (gerado pelo `quarkus create`) — baixa o Maven
 > automaticamente na 1ª execução. **Não** é preciso ter Maven global instalado.

@@ -63,8 +63,12 @@ Isolamento em **duas camadas** (meta: incidente zero — [ADR-002](adrs/adr-002-
 
 1. **Aplicação (Quarkus):** filtro automático do Hibernate (`@FilterDef`/`@Filter` no Panache)
    injetando o `tenant_id` extraído do token JWT em toda query.
-2. **Banco (PostgreSQL):** Row-Level Security via `SET LOCAL app.current_tenant_id = '<uuid>'` na
+2. **Banco (PostgreSQL):** Row-Level Security via `SET LOCAL app.current_tenant = '<uuid>'` na
    conexão transacional — se uma query nativa esquecer o filtro, o banco bloqueia.
+
+**Papéis de banco** ([ADR-007](adrs/adr-007-papeis-banco-migracao.md)): o runtime usa
+`sociera_app` (`NOSUPERUSER`, `NOBYPASSRLS`, sem DDL); a migração usa `sociera_migrator`
+somente via **Flyway CLI** (o serviço não migra: `migrate-at-start=false`).
 
 Acima disso: OAuth 2.0/OIDC, RBAC, verificação de tenant em toda operação, auditoria imutável,
 segredos seguros, criptografia em trânsito/repouso, logs sem exposição de dados pessoais, testes

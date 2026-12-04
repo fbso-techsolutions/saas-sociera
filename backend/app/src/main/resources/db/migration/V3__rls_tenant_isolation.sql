@@ -5,18 +5,10 @@
 -- INSERT/UPDATE é rejeitado. A app define o valor via `SET LOCAL app.current_tenant = '<uuid>'`
 -- na conexão transacional (transaction-scoped, não vaza entre transações).
 
--- ── Papel de aplicação (não-superuser) ─────────────────────────────────────────
--- O superuser `sociera` (POSTGRES_USER do docker-compose) contornaria a RLS. A app roda com
--- `sociera_app` (não-superuser), sujeito à política; o `sociera` fica só para o Flyway.
-DO $$
-BEGIN
-  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'sociera_app') THEN
-    CREATE ROLE sociera_app LOGIN PASSWORD 'sociera';
-  END IF;
-END $$;
-
-GRANT USAGE ON SCHEMA common TO sociera_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON common.outbox_events TO sociera_app;
+-- ── Papéis e grants ─────────────────────────────────────────────────────────────
+-- Papéis (`sociera_app` runtime · `sociera_migrator` Flyway CLI) são provisionados por
+-- IaC/init (ADR-007) — nunca por migration, e sem senha no repositório. Os grants do runtime
+-- (incluindo default privileges para tabelas/sequences futuras) ficam em V4.
 
 -- ── Outbox compartilhado (única tabela multitenant até aqui) ───────────────────
 ALTER TABLE common.outbox_events ENABLE ROW LEVEL SECURITY;

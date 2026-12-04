@@ -35,9 +35,17 @@ jobs:
         run: docker compose -f infra/docker-compose.yml config --quiet
 
       # Smoke test: sobe a stack e aguarda healthchecks (o Postgres executa o
-      # 01-keycloak-db.sql → CREATE DATABASE keycloak; o Keycloak importa o realm e abre a 9000).
+      # 01-keycloak-db.sql → CREATE DATABASE keycloak e o 02-roles.sh → papéis do ADR-007;
+      # o Keycloak importa o realm e abre a 9000). `flyway` é one-shot: sobe só postgres/keycloak.
       - name: Subir infraestrutura (healthchecks)
-        run: docker compose -f infra/docker-compose.yml up -d --wait
+        run: docker compose -f infra/docker-compose.yml up -d --wait postgres keycloak
+
+      # Migração exclusiva via Flyway CLI (ADR-007) — o serviço da app nunca migra.
+      - name: Aplicar migrations (Flyway CLI)
+        run: docker compose -f infra/docker-compose.yml run --rm flyway
+
+      - name: Validar migrations (Flyway CLI)
+        run: docker compose -f infra/docker-compose.yml run --rm flyway info
 
       # Teste funcional: confirma que o realm 'sociera' foi realmente importado (não ignorado
       # por erro de schema), batendo no endpoint público do OpenID Connect.
